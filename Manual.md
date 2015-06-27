@@ -32,7 +32,7 @@ You may need to set the execution permissions `chmod +x simphy_XXXXX` in order t
 
 ###### 4.2b Compilation and installation 
 
-If you are not interested in running *SimPhy* in an unsupported SO, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to [4.2](42-precompiled-versions-the-easiest-way). For the rest, this section describes how to compile *SimPhy* from the sources. 
+If you are not interested in running *SimPhy* in an unsupported SO, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to [[4.2|Manual#42-precompiled-versions-the-easiest-way]]. For the rest, this section describes how to compile *SimPhy* from the sources. 
 
 *SimPhy* depends on four libraries:
 
