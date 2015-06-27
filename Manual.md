@@ -8,7 +8,7 @@ Please, if you use *SimPhy*, cite:
 
 #### 3. Getting help
 
-Most common issues, doubts and questions should be solved reading this manual. If it is not the case or you find any bug, you can post your question at *SimPhy*’s google group: [https://groups.google.com/forum/#!forum/simph](https://groups.google.com/forum/#!forum/simphy)[y](https://groups.google.com/forum/#!forum/simphy) . 
+Most common issues, doubts and questions should be solved reading this manual. If it is not the case or you find any bug, you can post your question at [*SimPhy*’s google group](https://groups.google.com/forum/#!forum/simphy). 
 
 #### 4. Obtaining SimPhy
 
@@ -16,7 +16,7 @@ Most common issues, doubts and questions should be solved reading this manual. I
 
 ###### 4.1 Download
 
-*SimPhy*’s source code, together with precompiled versions, is available from *SimPhy*’s GitHub repository: [https://github.com/adamallo/SimPhy](https://github.com/adamallo/SimPhy). You can directly clone it in your computer executing "git clone [https://github.com/adamallo/SimPhy](https://github.com/adamallo/SimPhy)" or download the tarball from the code browser.
+*SimPhy*’s source code, together with precompiled versions, is available from *SimPhy*’s GitHub repository: [https://github.com/adamallo/SimPhy](https://github.com/adamallo/SimPhy). You can get the latest release with all accompanying data from [https://github.com/adamallo/SimPhy/releases/latest](https://github.com/adamallo/SimPhy/releases/latest) or clone only the sources in your computer executing `git clone https://github.com/adamallo/SimPhy`.
 
 ###### 4.2 Precompiled versions: The easiest way
 
@@ -28,11 +28,11 @@ Ideal for users who just want to use the software. You only need to download the
 
 * MacOSX executable 64-bits: simphy_mac64
 
-You may need to set the execution permissions "chmod +x simphy_XXXXX" in order to use them. Linux executables are compatible with most distributions of the Linux Standard Base. 
+You may need to set the execution permissions `chmod +x simphy_XXXXX` in order to use them. Linux executables are compatible with most distributions of the Linux Standard Base. 
 
 ###### 4.2b Compilation and installation 
 
-If you are not interested in running *SimPhy* in an unsupported SO, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to **4.2**. For the rest, this section describes how to compile *SimPhy* from the sources. 
+If you are not interested in running *SimPhy* in an unsupported SO, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to [4.2](42-precompiled-versions-the-easiest-way). For the rest, this section describes how to compile *SimPhy* from the sources. 
 
 *SimPhy* depends on four libraries:
 
@@ -941,8 +941,6 @@ Apart from the substitution rate heterogeneity, when the species trees and locus
 ![image alt text](image_2.png)
 
 Fig. 3. SimPhy type case flowchart. For simplicity it is only represented one simulation replicate (1) and one gene family (f1). Parameters sampled for replicate 1 before the species tree simulation: vector of genome wide parameters (**GW**1), vector of species tree parameters (**S**1), species-specific heterogeneity parameter (HS1), gene-family-specific heterogeneity parameter (HL1), number of gene families for replicate 1 (Rl1). After the species tree simulation the species-specific heterogeneity is applied, sampling one substitution rate multiplier per species tree branch (MS). Parameters sampled the gene family f1, prior to the locus tree simulation: vector of locus tree parameters (**L**f1) and the gene-by-lineage heterogeneity gene family parameter (HHf1), both dependent upon **GW**1. After the locus tree simulation the gene-family-specific heterogeneity is applied, sampling one multiplier (MLf1) and applying it for every branch of the tree. The gene-by-lineage parameter (HGf1) is sampled before the gene tree simulation. Finally, the gene-by-lineage heterogeneity is applied, sampling one multiplier (MG) per gene tree branch. **GW**=Duplication parameter, loss parameter, transfer parameter, gene conversion parameter, gene-by-lineage heterogeneity parameter. **S**=Speciation rate, extinction rate, species tree height, number of taxa, outgroup distance, number of individuals per species, tree-wide effective population size, tree-wide substitution rate, tree-wide generation time. **L**=Duplication rate, loss rate, horizontal gene transfer rate, gene conversion rate.
-
-#### 8. FAQ
 
 #### 9. References
 
