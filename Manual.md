@@ -102,7 +102,7 @@ If you do not have admin privileges you may need to install the libraries in alt
 
 #### 5. Usage
 
-*SimPhy* obtains its arguments from the command-line parameters and/or from a configuration file. A simple script (scripts/INDELible_wrapper.pl) is provided in order to simulate sequence alignments with INDELIble along the resulting gene trees. A typical simulation scenario would start simulating a species tree, followed by the simulation of a number of locus trees and the subsequent simulation of a gene tree per locus tree. Nevertheless, this scheme can be deeply modified. For example, it is possible to start from a fixed species tree, or directly from a collection of locus trees. For each replicate most simulation parameters can be sampled from flexible statistical distributions. 
+*SimPhy* obtains its arguments from the command-line parameters and/or from a configuration file. A simple script [(scripts/INDELible_wrapper.pl)](https://github.com/adamallo/SimPhy/blob/master/scripts/INDELIble_wrapper.pl) is provided in order to simulate sequence alignments with INDELIble along the resulting gene trees. A typical simulation scenario would start simulating a species tree, followed by the simulation of a number of locus trees and the subsequent simulation of a gene tree per locus tree. Nevertheless, this scheme can be deeply modified. For example, it is possible to start from a fixed species tree, or directly from a collection of locus trees. For each replicate most simulation parameters can be sampled from flexible statistical distributions. 
 
 ###### 5.1 Configuration 
 
