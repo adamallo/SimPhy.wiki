@@ -44,66 +44,61 @@ If you are not interested in running *SimPhy* in an unsupported SO, reading or m
 
 * SQLite3 [http://www.sqlite.org/](http://www.sqlite.org/)
 
-You can find easy installation guidelines in their own documentation. Once the dependences are installed, *SimPhy* can be easily compiled just running "make" in the main folder (Sim-Phy). The generated binary file will be placed in bin/simphy.
+You can find easy installation guidelines in their own documentation. Once the dependences are installed, *SimPhy* can be easily compiled just running `make` in the main folder (SimPhy). The generated binary file will be placed in bin/simphy.
 
 If you do not have admin privileges you may need to install the libraries in alternative directories and then indicate them at both compilation and execution times. Below you can find a comprehensive example doing so for users with the four dependences not fulfilled.
 
-<table>
-  <tr>
-    <td>#Step 0: Downloading and extracting the sources
-#Version numbers and links may change with the time, this as an example and adapt it to your needs
-mkdir -p /home/user/temp
-cd /home/user/temp
-wget http://www.sqlite.org/2015/sqlite-autoconf-3080900.tar.gz #SQlite3 sources
-wget ftp://ftp.gnu.org/gnu/gsl/gsl-latest.tar.gz #GSL sources
-wget https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2 #GMP sources
-wget http://www.mpfr.org/mpfr-current/mpfr-3.1.2.tar.gz #MPFR sources
-git clone https://github.com/adamallo/SimPhy #SimPhy sources
-tar -xvzf gsl*
-tar -xvzf gmp*
-tar -xvzf mpfr*
-tar -xvzf sqlite*
-mv gsl* gsl
-mv gmp* gmp
-mv mpfr* mpfr
-mv sqlite* sqlite3
-#Step1: SQLite3 compilation and installation
-cd /home/user/temp/sqlite3
-./configure --prefix=/home/user/opt/local
-make
-make install
-make clean
-#Step2: GSL compilation and installation
-cd /home/user/temp/gsl
-./configure --prefix=/home/user/opt/local
-make
-make install
-make clean
-#Step3: GMP compilation and installation
-cd /home/user/temp/gmp
-./configure --prefix=/home/user/opt/local
-make
-make install
-make clean
-#Step4: Environment configuration
-export C_INCLUDE_PATH=/home/user/opt/local/include
-export LD_LIBRARY_PATH=/home/user/opt/local/lib
-export LDFLAGS=-L/home/user/opt/local/lib
-echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/user/opt/local/lib' >> /home/user/.bashrc
-#Step5: MPFR compilation and installation
-cd /home/user/temp/mpfr
-./configure --prefix=/home/user/opt/local --with-gmp=/home/user/opt/local
-make
-make install
-make clean
-#Step6: SimPhy compilation
-cd /home/user/temp/simphy
-make
-make clean
-#You have obtained the simphy binary executable, placed in /home/user/temp/simphy/bin. Put it wherever you want to use it from.</td>
-  </tr>
-</table>
-
+    #Step 0: Downloading and extracting the sources
+    #Version numbers and links may change with the time, this as an example and adapt it to your needs
+    mkdir -p /home/user/temp
+    cd /home/user/temp
+    wget http://www.sqlite.org/2015/sqlite-autoconf-3080900.tar.gz #SQlite3 sources
+    wget ftp://ftp.gnu.org/gnu/gsl/gsl-latest.tar.gz #GSL sources
+    wget https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2 #GMP sources
+    wget http://www.mpfr.org/mpfr-current/mpfr-3.1.2.tar.gz #MPFR sources
+    git clone https://github.com/adamallo/SimPhy #SimPhy sources
+    tar -xvzf gsl*
+    tar -xvzf gmp*
+    tar -xvzf mpfr*
+    tar -xvzf sqlite*
+    mv gsl* gsl
+    mv gmp* gmp
+    mv mpfr* mpfr
+    mv sqlite* sqlite3
+    #Step1: SQLite3 compilation and installation
+    cd /home/user/temp/sqlite3
+    ./configure --prefix=/home/user/opt/local
+    make
+    make install
+    make clean
+    #Step2: GSL compilation and installation
+    cd /home/user/temp/gsl
+    ./configure --prefix=/home/user/opt/local
+    make
+    make install
+    make clean
+    #Step3: GMP compilation and installation
+    cd /home/user/temp/gmp
+    ./configure --prefix=/home/user/opt/local
+    make
+    make install
+    make clean
+    #Step4: Environment configuration
+    export C_INCLUDE_PATH=/home/user/opt/local/include
+    export LD_LIBRARY_PATH=/home/user/opt/local/lib
+    export LDFLAGS=-L/home/user/opt/local/lib
+    echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/user/opt/local/lib' >> /home/user/.bashrc
+    #Step5: MPFR compilation and installation
+    cd /home/user/temp/mpfr
+    ./configure --prefix=/home/user/opt/local --with-gmp=/home/user/opt/local
+    make
+    make install
+    make clean
+    #Step6: SimPhy compilation
+    cd /home/user/temp/simphy
+    make
+    make clean
+    #You have obtained the simphy binary executable, placed in /home/user/temp/simphy/bin. Put it wherever you want to use it from.
 
 #### 5. Usage
 
