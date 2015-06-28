@@ -110,33 +110,33 @@ If you do not have admin privileges you may need to install the libraries in alt
 
 ###### *5.1.1 Input parameters*
 
-Parameter types are indicated using the following nomenclature: i = integer, r = real, c = character string, b = boolean (1,0), * = *sampling notation* (see 4.1.2).
+Parameter types are indicated using the following nomenclature: i = integer, r = real, c = character string, b = boolean (1,0), * = *sampling notation* [[see 5.1.2|Manual#512-sampling-notation]].
 
 * -R... →  *Replicates*
 
-    * -RS i: Number of species tree replicates (=study replicates).
+    * -RS i: Number of species tree replicates (i.e., study replicates).
 
     * -RL *: Number of locus trees per species tree.
 
-    * -RG i: Number of gene trees per locus tree. **_(Not for general usage)_**
+    * -RG i: Number of gene trees per locus tree. **_(Not for general usage)_**.
 
-* -G... → *Genome-wide parameters *(sampled for each species tree) 
+* -G... → *Genome-wide parameters*(sampled for each species tree) 
 
-    * -GB *: Duplication parameter (to use with LB)
+    * -GB *: Duplication parameter (to use with LB).
 
-    * -GD *: Loss rate parameter (to use with LD)
+    * -GD *: Loss rate parameter (to use with LD).
 
-    * -GT *: Transfer parameter (to use with LT)
+    * -GT *: Transfer parameter (to use with LT).
 
-    * -GG *: Gene conversion parameter (to use with LG)
+    * -GG *: Gene conversion parameter (to use with LG).
 
-    * -GP *: Gene-by-lineage-specific parameter (to use with HG) 
+    * -GP *: Gene-by-lineage-specific parameter (to use with HG).
 
 * -S... → *Species tree parameters*
 
-    * -S c: Species tree (extended Newick format) (see 5.2.1). 
+    * -S c: Species tree (extended Newick format) ([[see 5.2.1|Manual#521-input-files-newick-tree-format]]). 
 
-    * -SR c: Nexus file with species trees (see 5.2.2).
+    * -SR c: Nexus file with species trees ([[see 5.2.2|Manual#522-input-files-nexus-tree-format]]).
 
     * -SB *: Speciation rate (events/time unit).
 
@@ -144,7 +144,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
 
     * -ST *: Species tree height (time units).
 
-    * -SL *: Number of taxa 
+    * -SL *: Number of taxa.
 
     * -SO *: Ratio between ingroup height and the branch from the root to the ingroup. If this parameter is not set the outgroup is not simulated. 
 
@@ -158,9 +158,9 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
 
 * -L... → *Locus tree parameters*
 
-    * -L c: Locus tree (modified Newick format) (see 5.2.1).
+    * -L c: Locus tree (modified Newick format) ([[see 5.2.1|Manual#521-input-files-newick-tree-format]]).
 
-    * -LR c: Nexus file containing locus trees (see 5.2.2).
+    * -LR c: Nexus file containing locus trees ([[see 5.2.2|Manual#522-input-files-nexus-tree-format]]).
 
     * -LB *: Duplication rate (events/generation).
 
@@ -190,11 +190,11 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
 
     * -CS r: Random number generator seed.
 
-    * -CE r: Precision of the Brent’s method for root-finding when sampling the multilocus coalescent. **_(Not for general usage) _**
+    * -CE r: Precision of the Brent’s method for root-finding when sampling the multilocus coalescent. **_(Not for general usage)_**
 
-* -I c: Input config file
+* -I c: Input configuration file.
 
-* -V [0,6]: Verbosity **(Note: the bigger the verbosity the slower ****_SimPhy_**** becomes. Levels over 3 may only make sense for debugging or study how ****_SimPhy_**** wo****rks.)**
+* -V [0,6]: Verbosity **(Note: the bigger the verbosity the slower *SimPhy* becomes. Levels over 3 may only make sense for debugging or study how *SimPhy* works.)**
 
     * -V 0: Only warnings and errors
 
@@ -228,7 +228,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
 
     * -ON b: Activates the output of the daughters file.
 
-###### *5**.1.2 Sampling notation*
+###### *5.1.2 Sampling notation*
 
 Certain *SimPhy* parameters have to be given using a specific notation in order to unambiguously define statistical distributions and dependence between arguments. This allows us to sample them for each replicate, either at the species tree (GB,GD,GT,GG,GP,RL,SB,SD,ST,SL,SO,SI,SP,SU,SG,HS,HL), locus tree (LB,LD,LT,LG,HH) or gene tree (HG) level. A statistical distribution code (see table below) is followed by a colon and a list of comma-separated parameter values in this notation.
 
