@@ -325,15 +325,15 @@ Branch length units for species and locus trees are always generations. Currentl
 
 ##### 5.3 Output files
 
-*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required (see 5.1 and 5.3.2). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required (see 5.1) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
+*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required ([[see 5.1|Manual#51-configuration]] and [[5.3.2|Manual#532-daughters-output-file-format]]). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required ([[see 5.1|Manual#51-configuration]]) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
 
 ###### *5.3.1 Output tree format*
 
-Species and locus trees are written in Newick format, with branch lengths in number of generations (default) or time units (see -OT option in 5.1.1). Gene trees are also written in Newick format, with branch lengths in expected number of substitutions per site. Internal nodes are not identified with any tag by default, but can be tagged with their post-order id (see -OL option in 5.1.1).
+Species and locus trees are written in Newick format, with branch lengths in number of generations (default) or time units (see -OT option in [[in 5.1.1|Manual#511-input-parameters]]). Gene trees are also written in Newick format, with branch lengths in expected number of substitutions per site. Internal nodes are not identified with any tag by default, but can be tagged with their post-order id (see -OL option [[in 5.1.1|Manual#511-input-parameters]]).
 
 ###### *5.3.2 Daughters output file format*
 
-The daughters file identify the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, see 5.1.1) present in one locus tree.
+The daughters file identify the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
 
 ###### *5.3.3 Species tree / locus tree mapping format*
 
@@ -343,9 +343,9 @@ The species tree / locus tree mapping is returned as a table with one row per lo
 
 The locus tree / gene tree mapping is also saved as a table with one row per gene tree node (post-ordered) and 3 tabulated columns indicating the gene tree node, locus id and corresponding locus tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting at 0).
 
-###### *5.3.5 Automatic **leaf** labeling format*
+###### *5.3.5 Automatic leaf labelling format*
 
-Locus tree leaves are automatically labeled using modifications to the species name in order to indicate both the species and locus, following the scheme "species_locusid", while gene tree leaves also indicate the individual “species_locusid_individualid”. Locus trees may also contain lost leaves. In this case the scheme indicates both the evolutionary event that generated them (see 5.8.2) and the corresponding species tree node id “event-streenodeid”. More than one lost leave can pertain to the same species tree node, and consequently some leaves can have the same name. When using the outgroup addition option (see 5.1.1) the outgroup species is called “0”.
+Locus tree leaves are automatically labelled using modifications to the species name in order to indicate both the species and locus, following the scheme "species_locusid", while gene tree leaves also indicate the individual “species_locusid_individualid”. Locus trees may also contain lost leaves. In this case the scheme indicates both the evolutionary event that generated them and the corresponding species tree node id “event-streenodeid”. More than one lost leave can pertain to the same species tree node, and consequently some leaves can have the same name. When using the outgroup addition option ([[see 5.1.1|Manual#511-input-parameters]]) the outgroup species is called “0”.
 
 ###### *5.3.6 DB schema*
 
@@ -353,8 +353,7 @@ Locus tree leaves are automatically labeled using modifications to the species n
 
 <table>
   <tr>
-    <td>Species_Tree</td>
-    <td></td>
+    <th colspan="2"><bold>Species_Trees</bold></th>
   </tr>
   <tr>
     <td>Field </td>
@@ -445,8 +444,7 @@ Locus tree leaves are automatically labeled using modifications to the species n
 
 <table>
   <tr>
-    <td>Locus_Trees</td>
-    <td></td>
+    <th colspan="2"><bold>Locus_Trees</bold></th>
   </tr>
   <tr>
     <td>Field</td>
@@ -513,8 +511,7 @@ Locus tree leaves are automatically labeled using modifications to the species n
 
 <table>
   <tr>
-    <td>Gene_Trees</td>
-    <td></td>
+    <th colspan="2"><bold>Gene_Trees</bold></th>
   </tr>
   <tr>
     <td>Field</td>
@@ -563,7 +560,8 @@ Locus tree leaves are automatically labeled using modifications to the species n
 </table>
 
 
-###### ![image alt text](image_0.png)
+
+![Graphical schema of the output relational database generated by SimPhy](https://github.com/adamallo/SimPhy/blob/master/manual/images/database-diagram.png)
 
 Fig. 1. Schema of the output relational database generated by SimPhy. **_Species_Trees table_**: SID: species tree id, Leaves: number of species tree leaves, SB_rate: speciation rate, SD_rate: extinction rate, F_length_gen: fixed species tree length in number of generations, Height_cu: species tree height in coalescent units, Length_cu: species tree length in coalescent units, Outgroup_intlength_gen: length of the branch from the ingroup to the species tree root in number of generations, Ind_per_sp: number of individuals per species, N_loci: number of locus to simulate, PB_rate: genome-wide duplication parameter, PD_rate: genome-wide loss parameter, PT_rate: genome-wide horizontal gene transfer parameter, PGC_rate: genome-wide gene conversion parameter, Alpha_s: species-specific rate heterogeneity parameter, Alpha_l: gene-family-specific rate heterogeneity parameter, Salpha_g: gene-by-lineage genome-wide heterogeneity parameter, Ne: tree-wide effective population size, Mu: tree-wide substitution rate, Gen_time: tree-wide generation time. **_Locus_Trees table_**: LID: locus tree id, n_ltree: gene family id relative to its simulation replicate, SID: corresponding species tree id, b_rate: duplication rate, d_rate: loss rate, t_rate: horizontal gene transfer rate, gc_rate: gene conversion rate, n_leaves: number of locus tree leaves, n_dup: number of duplication, n_loss: number of losses, n_transf: number of HGT events, n_gc: number of gene conversions, gamma: gene-family-specific multiplier, Lalpha_g: gene-by-lineage locus-related heterogeneity parameter. **_Gene_Trees table_**: GID: gene tree id, n_gtree: gene tree id relative to its locus tree, LID: containing locus tree id, n_ltree: gene family id of the containing locus tree relative to its species tree, SID: corresponding species tree id, Alpha_g: gene-by-lineage heterogeneity parameter, n_leaves: number of gene tree leaves, Extra_l: number of extra lineages, Tree_h_cu: gene tree height in coalescent units, Tree_l_bl: gene tree length in expected number of substitutions per site.
 
