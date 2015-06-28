@@ -581,7 +581,7 @@ Set up example for Mac OS X:
     #If you want to make it permanent, add it to your ~/.bash_profile and/or ~/.bashrc, for example
     echo "export PATH=$PATH:~/bin >> ~/.bashrc"</td>
 
-The INDELible_wrapper.pl uses a configuration file in which the user can specify different models for different loci (i.e., partitions). These simulations can be run in parallel if GNU Parallel ([[Tange, 2011|8-references]]) is available in your system. In order to increase the flexibility of this script, any numeric parameter can be specified using the same *sampling notation* explained above ([[see 5.1.2|Manual#512-sampling-notation]]), preceded by the dollar symbol and between parenthesis (e.g.,"$(U:10-20)"). Apart from the univariate distributions previously explained ([[see 5.1.2|Manual#512-sampling-notation]]), some multivariate distributions are also allowed:
+The INDELible_wrapper.pl uses a configuration file in which the user can specify different models for different loci (i.e., partitions). These simulations can be run in parallel if GNU Parallel ([[Tange, 2011|Manual#8-references]]) is available in your system. In order to increase the flexibility of this script, any numeric parameter can be specified using the same *sampling notation* explained above ([[see 5.1.2|Manual#512-sampling-notation]]), preceded by the dollar symbol and between parenthesis (e.g.,"$(U:10-20)"). Apart from the univariate distributions previously explained ([[see 5.1.2|Manual#512-sampling-notation]]), some multivariate distributions are also allowed:
 
 <table>
   <tr>
