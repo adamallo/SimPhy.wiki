@@ -14,11 +14,11 @@ Most common issues, doubts and questions should be solved reading this manual. I
 
 *SimPhy* has been designed to work and tested in Linux and Mac OSX. If you are interested in using it in a Windows SO, let us know and we will try to port it.
 
-###### 4.1 Download
+##### 4.1 Download
 
 *SimPhy*’s source code, together with precompiled versions, is available from *SimPhy*’s GitHub repository: [https://github.com/adamallo/SimPhy](https://github.com/adamallo/SimPhy). You can get the latest release with all accompanying data from [https://github.com/adamallo/SimPhy/releases/latest](https://github.com/adamallo/SimPhy/releases/latest) or clone only the sources in your computer executing `git clone https://github.com/adamallo/SimPhy`.
 
-###### 4.2 Precompiled versions: The easiest way
+##### 4.2 Precompiled versions: The easiest way
 
 Ideal for users who just want to use the software. You only need to download the appropriate binary file for your system, and put it in the folder you would like to run it from.
 
@@ -30,7 +30,7 @@ Ideal for users who just want to use the software. You only need to download the
 
 You may need to set the execution permissions `chmod +x simphy_XXXXX` in order to use them. Linux executables are compatible with most distributions of the Linux Standard Base. 
 
-###### 4.2b Compilation and installation 
+##### 4.2b Compilation and installation 
 
 If you are not interested in running *SimPhy* in an unsupported SO, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to [[4.2|Manual#42-precompiled-versions-the-easiest-way]]. For the rest, this section describes how to compile *SimPhy* from the sources. 
 
@@ -104,7 +104,7 @@ If you do not have admin privileges you may need to install the libraries in alt
 
 *SimPhy* obtains its arguments from the command-line parameters and/or from a configuration file. A simple script [(scripts/INDELible_wrapper.pl)](https://github.com/adamallo/SimPhy/blob/master/scripts/INDELIble_wrapper.pl) is provided in order to simulate sequence alignments with INDELIble along the resulting gene trees. A typical simulation scenario would start simulating a species tree, followed by the simulation of a number of locus trees and the subsequent simulation of a gene tree per locus tree. Nevertheless, this scheme can be deeply modified. For example, it is possible to start from a fixed species tree, or directly from a collection of locus trees. For each replicate most simulation parameters can be sampled from flexible statistical distributions. 
 
-###### 5.1 Configuration 
+##### 5.1 Configuration 
 
 *SimPhy* parses its arguments from the command-line and/or from a configuration file. The arguments follow the standard notation for command-line options (a hyphen followed by a tag to identify the option, followed by a value, e.g, -a 0.3). Both command-line and a configuration file arguments can be specified simultaneously, with command-line arguments having higher priority in case of conflict.
 
@@ -270,7 +270,7 @@ Some technical parameters, only related to the computational implementation, can
 
 *SIMPHY_FLOATPREC*: Maximum difference between two floats to be considered as equal. This value is used to perform the input tree ultrametricity test. You may need to lower it if you generated input trees with programs with low float precision.
 
-###### *5.2 Input tree files*
+##### *5.2 Input tree files*
 
 If needed, starting trees (either species or locus trees) can be directly specified by the user. Note that certain **branch specific parameters** can be also defined (see below). When specifying the tree as a command-line parameter, a modified Newick tree format must be used (-S or -L).  When specifying a tree-file (-SR or -LR) a Nexus tree format must be used.
 
@@ -323,31 +323,31 @@ Example (equivalent to the one in [[5.2.1|Manual#521-input-files-newick-tree-for
 
 Branch length units for species and locus trees are always generations. Currently, we only consider ultrametric (in time) species and locus trees. Note that if the specified generation time is 1, generation units will be equivalent to time units.
 
-###### 5.3 Output files
+##### 5.3 Output files
 
-*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) (see 5.1). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required (see 5.1 and 5.3.2). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required (see 5.1) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
+*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required (see 5.1 and 5.3.2). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required (see 5.1) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
 
-*5.3.1 Output tree format*
+###### *5.3.1 Output tree format*
 
 Species and locus trees are written in Newick format, with branch lengths in number of generations (default) or time units (see -OT option in 5.1.1). Gene trees are also written in Newick format, with branch lengths in expected number of substitutions per site. Internal nodes are not identified with any tag by default, but can be tagged with their post-order id (see -OL option in 5.1.1).
 
-*5.3.2 Daughters output file format*
+###### *5.3.2 Daughters output file format*
 
 The daughters file identify the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, see 5.1.1) present in one locus tree.
 
-*5**.3.3 Species tree / locus tree mapping format*
+###### *5.3.3 Species tree / locus tree mapping format*
 
 The species tree / locus tree mapping is returned as a table with one row per locus tree node (post-ordered) and 4 tabulated columns indicating the locus tree node, locus id, evolutionary event and corresponding species tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting at 0). The evolutionary event indicates if an internal node is either a regular leaf (leaf) or a lost leaf, either by a regular loss (Loss) or reception of either a transfer (Rtransf) or gene conversion (Rgc). However, internal nodes can correspond to a speciation (Sp), duplication (Dup), transfer (Transf) or gene conversion (Gconv).
 
-*5.3.4 Locus tree / gene tree mapping format*
+###### *5.3.4 Locus tree / gene tree mapping format*
 
 The locus tree / gene tree mapping is also saved as a table with one row per gene tree node (post-ordered) and 3 tabulated columns indicating the gene tree node, locus id and corresponding locus tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting at 0).
 
-*5.3.5 Automatic **leaf** labeling format*
+###### *5.3.5 Automatic **leaf** labeling format*
 
 Locus tree leaves are automatically labeled using modifications to the species name in order to indicate both the species and locus, following the scheme "species_locusid", while gene tree leaves also indicate the individual “species_locusid_individualid”. Locus trees may also contain lost leaves. In this case the scheme indicates both the evolutionary event that generated them (see 5.8.2) and the corresponding species tree node id “event-streenodeid”. More than one lost leave can pertain to the same species tree node, and consequently some leaves can have the same name. When using the outgroup addition option (see 5.1.1) the outgroup species is called “0”.
 
-*5**.3.6 DB schema*
+###### *5.3.6 DB schema*
 
 *SimPhy* generates a SQLite database composed by 3 linked tables with different information about the species, locus and gene trees (respectively Species_Trees, Locus_Trees and Gene_Trees tables, see tables and schema below).
 
@@ -567,7 +567,7 @@ Locus tree leaves are automatically labeled using modifications to the species n
 
 Fig. 1. Schema of the output relational database generated by SimPhy. **_Species_Trees table_**: SID: species tree id, Leaves: number of species tree leaves, SB_rate: speciation rate, SD_rate: extinction rate, F_length_gen: fixed species tree length in number of generations, Height_cu: species tree height in coalescent units, Length_cu: species tree length in coalescent units, Outgroup_intlength_gen: length of the branch from the ingroup to the species tree root in number of generations, Ind_per_sp: number of individuals per species, N_loci: number of locus to simulate, PB_rate: genome-wide duplication parameter, PD_rate: genome-wide loss parameter, PT_rate: genome-wide horizontal gene transfer parameter, PGC_rate: genome-wide gene conversion parameter, Alpha_s: species-specific rate heterogeneity parameter, Alpha_l: gene-family-specific rate heterogeneity parameter, Salpha_g: gene-by-lineage genome-wide heterogeneity parameter, Ne: tree-wide effective population size, Mu: tree-wide substitution rate, Gen_time: tree-wide generation time. **_Locus_Trees table_**: LID: locus tree id, n_ltree: gene family id relative to its simulation replicate, SID: corresponding species tree id, b_rate: duplication rate, d_rate: loss rate, t_rate: horizontal gene transfer rate, gc_rate: gene conversion rate, n_leaves: number of locus tree leaves, n_dup: number of duplication, n_loss: number of losses, n_transf: number of HGT events, n_gc: number of gene conversions, gamma: gene-family-specific multiplier, Lalpha_g: gene-by-lineage locus-related heterogeneity parameter. **_Gene_Trees table_**: GID: gene tree id, n_gtree: gene tree id relative to its locus tree, LID: containing locus tree id, n_ltree: gene family id of the containing locus tree relative to its species tree, SID: corresponding species tree id, Alpha_g: gene-by-lineage heterogeneity parameter, n_leaves: number of gene tree leaves, Extra_l: number of extra lineages, Tree_h_cu: gene tree height in coalescent units, Tree_l_bl: gene tree length in expected number of substitutions per site.
 
-**5****.4 Sequence simulation using INDELible_wrapper.pl**
+##### *5.4 Sequence simulation using INDELible_wrapper.pl*
 
 *SimPhy* includes a perl script to simulate sequence alignments using INDELible. If you use this script, please cite INDELible (Fletcher and Yang, 2009).
 
@@ -659,7 +659,7 @@ A [SIMPHY-EVOLVE] block includes two options, the number of replicates, and the 
 
 *SimPhy* includes two configuration file examples: "configuration_files/INDELible_control.txt" and “configuration_files/INDELible_complex.txt”.
 
-###### 5.4 Examples
+##### 5.4 Examples
 
 -**Test case**: We will simulate 100 species trees with fixed height (1M generations) and variable number of taxa (U(20,49)), with fixed rates of duplication, loss and transfer (0.5 events per 1M generation), with U(10,99) locus trees per replicate and one gene tree per each. The effective population size (10000) and the substitution rate (0.00001) are fixed. Every possible output file will be written and placed in the directory "SimPhy_test".
 
@@ -769,13 +769,13 @@ Apart from the substitution rate heterogeneity, when the species trees and locus
 
 **Gene trees **are sampled traversing the locus tree in post-order. Locus tree branches that not pertain to bounded subtrees are modeled by the multispecies coalescent, and therefore sampled by common coalescent simulation strategies –i.e. a rejection sampling strategy where waiting times come from an Exponential distribution. However, branches pertaining to bounded subtrees imply a much more complex strategy, based on first sampling the number of lineages going into and out of them and then obtaining the coalescent times conditioned on these numbers. This procedure requires the input and output probabilities of lineage counts for every branch of the these subtrees, which are calculated by *SimPhy* using a dynamic programing algorithm modified from the one proposed by Rasmussen and Kellis (2012). A pre-order recursion is then performed to sample the number of lineage counts going across every branch. This is carried out using the inverse transform sampling method with the CDF of the number of input lineages conditioned on the precalculated input probabilities, output lineage counts, effective population size and branch length for every branch of the considered subtree (see Mallo et al. 2015 for more details). Hence, it starts at the root of each bounded subtree where the number of output lineages is fixed to one, and then samples the counts along the tree, stopping at the leaves. With the lineage counts already set, the coalescent times are sampled using the inverse transform of the CDF of the coalescent times conditioned on lineage counts.
 
-###### 7.1 Example pipeline
+##### 7.1 Example pipeline
 
 ![image alt text](image_2.png)
 
 Fig. 3. SimPhy type case flowchart. For simplicity it is only represented one simulation replicate (1) and one gene family (f1). Parameters sampled for replicate 1 before the species tree simulation: vector of genome wide parameters (**GW**1), vector of species tree parameters (**S**1), species-specific heterogeneity parameter (HS1), gene-family-specific heterogeneity parameter (HL1), number of gene families for replicate 1 (Rl1). After the species tree simulation the species-specific heterogeneity is applied, sampling one substitution rate multiplier per species tree branch (MS). Parameters sampled the gene family f1, prior to the locus tree simulation: vector of locus tree parameters (**L**f1) and the gene-by-lineage heterogeneity gene family parameter (HHf1), both dependent upon **GW**1. After the locus tree simulation the gene-family-specific heterogeneity is applied, sampling one multiplier (MLf1) and applying it for every branch of the tree. The gene-by-lineage parameter (HGf1) is sampled before the gene tree simulation. Finally, the gene-by-lineage heterogeneity is applied, sampling one multiplier (MG) per gene tree branch. **GW**=Duplication parameter, loss parameter, transfer parameter, gene conversion parameter, gene-by-lineage heterogeneity parameter. **S**=Speciation rate, extinction rate, species tree height, number of taxa, outgroup distance, number of individuals per species, tree-wide effective population size, tree-wide substitution rate, tree-wide generation time. **L**=Duplication rate, loss rate, horizontal gene transfer rate, gene conversion rate.
 
-#### 9. References
+#### 8. References
 
 Fletcher W and Yang Z (2009) INDELible: a flexible simulator of biological sequence evolution. *Mol. Biol. and Evol.* **26**(8): 1879-88
 
