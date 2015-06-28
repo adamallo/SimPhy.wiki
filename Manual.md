@@ -283,7 +283,7 @@ Code | Extended Newick species/locus tree branch specific parameters
 : | Branch length (number of generations)
 * | Substitution rate multiplier
 ~ | Generation time multiplier
-# | Population size
+# | Effective population size
 / | Number of individuals (**restricted to external branches**)
 % | Node kind (0=Speciation, 1=Duplication, 2=Loss, 3=Transfer donor, 4=Transfer acceptor, 5=Gene conversion donor, 6=Gene conversion receptor) (**restricted to locus trees**)
 _ | Locus unique id (**restricted to locus trees**)
@@ -302,54 +302,22 @@ A→Branch length=20 generations; B→Branch length=20 generations, two individu
 
 The same branch specific parameters have been implemented in nexus trees as branch comments ([&param1=x,param2=y…]).
 
-<table>
-  <tr>
-    <td>Code</td>
-    <td>Nexus species/locus tree 
-branch specific parameters</td>
-  </tr>
-  <tr>
-    <td>:</td>
-    <td>Branch length (number of generations)</td>
-  </tr>
-  <tr>
-    <td>u_mult</td>
-    <td>Substitution rate multiplier</td>
-  </tr>
-  <tr>
-    <td>g_mult</td>
-    <td>Generation time multiplier</td>
-  </tr>
-  <tr>
-    <td>pop_size</td>
-    <td>Effective population size</td>
-  </tr>
-  <tr>
-    <td>n_ind</td>
-    <td>Number of individuals (restricted to external branches)</td>
-  </tr>
-  <tr>
-    <td>kind_n</td>
-    <td>Node kind (0=Speciation, 1=Duplication, 2=Loss, 3=Transfer donor, 4=Transfer acceptor, 5=Gene conversion donor, 6=Gene conversion aceptor) (restricted to locus trees)</td>
-  </tr>
-  <tr>
-    <td>paralog</td>
-    <td>Locus unique id (restricted to locus trees)</td>
-  </tr>
-</table>
+Code | Nexus species/locus tree branch specific parameters
+:-----:|----------------------------------- 
+: | Branch length (number of generations)
+u_mult | Substitution rate multiplier
+g_mult | Generation time multiplier
+pop_size | Effective population size
+n_ind | Number of individuals (**restricted to external branches**)
+kind_n | Node kind (0=Speciation, 1=Duplication, 2=Loss, 3=Transfer donor, 4=Transfer acceptor, 5=Gene conversion donor, 6=Gene conversion receptor) (**restricted to locus trees**)
+paralog | Locus unique id (**restricted to locus trees**)
 
+Example (equivalent to the one in [[5.2.1|Manual#521-input-files-newick-tree-format]]):
 
-Example (equivalent to the one in 5.5):
-
-<table>
-  <tr>
-    <td>#NEXUS
-begin trees;
-	tree 1=((A:20,B:20[&n_ind=2]):15[&pop_size=300,g_mult=2],C:50);
-end;</td>
-  </tr>
-</table>
-
+    #NEXUS
+    begin trees;
+        tree 1=((A:20,B:20[&n_ind=2]):15[&pop_size=300,g_mult=2],C:50);
+    end;
 
 ###### *5.2.3 Species/locus input tree requirements*
 
