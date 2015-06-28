@@ -113,120 +113,72 @@ If you do not have admin privileges you may need to install the libraries in alt
 Parameter types are indicated using the following nomenclature: i = integer, r = real, c = character string, b = boolean (1,0), * = *sampling notation* [[see 5.1.2|Manual#512-sampling-notation]].
 
 * -R... →  *Replicates*
-
     * -RS i: Number of species tree replicates (i.e., study replicates).
-
     * -RL *: Number of locus trees per species tree.
-
     * -RG i: Number of gene trees per locus tree. **_(Not for general usage)_**.
 
 * -G... → *Genome-wide parameters*(sampled for each species tree) 
-
     * -GB *: Duplication parameter (to use with LB).
-
     * -GD *: Loss rate parameter (to use with LD).
-
     * -GT *: Transfer parameter (to use with LT).
-
     * -GG *: Gene conversion parameter (to use with LG).
-
     * -GP *: Gene-by-lineage-specific parameter (to use with HG).
 
 * -S... → *Species tree parameters*
-
     * -S c: Species tree (extended Newick format) ([[see 5.2.1|Manual#521-input-files-newick-tree-format]]). 
-
     * -SR c: Nexus file with species trees ([[see 5.2.2|Manual#522-input-files-nexus-tree-format]]).
-
     * -SB *: Speciation rate (events/time unit).
-
     * -SD *: Extinction rate (events/time unit).
-
     * -ST *: Species tree height (time units).
-
     * -SL *: Number of taxa.
-
     * -SO *: Ratio between ingroup height and the branch from the root to the ingroup. If this parameter is not set the outgroup is not simulated. 
-
     * -SI *: Number of individuals per species.
-
     * -SP *: Tree-wide effective population size.
-
     * -SU *: Tree-wide substitution rate.
-
     * -SG *: Tree-wide generation time.
 
 * -L... → *Locus tree parameters*
-
     * -L c: Locus tree (modified Newick format) ([[see 5.2.1|Manual#521-input-files-newick-tree-format]]).
-
     * -LR c: Nexus file containing locus trees ([[see 5.2.2|Manual#522-input-files-nexus-tree-format]]).
-
     * -LB *: Duplication rate (events/generation).
-
     * -LD *: Loss rate (events/generation).
-
     * -LT *: Horizontal gene transfer rate (HGT) (events/generation). 
-
     * -LG *: Gene conversion rate (GC) (events/generation).
-
     * -LK b: Distance-dependent HGT/GC: Determines if the sampling of receptors of genetic material depends (1) or not (0) on the evolutionary distance between candidates and donors.
-
     * -LL i: Minimum number of locus tree leaves.
-
     * -LS i: Minimum number of species represented by the locus tree leaves.
 
 * -H...→  *Substitution rate heterogeneity parameters*
-
     * -HS *: Species-specific branch rate heterogeneity modifiers.
-
     * -HL *: Gene-family-specific rate heterogeneity modifiers.
-
     * -HH *: Gene-by-lineage-specific locus tree parameter (to use with the HG argument below)
-
     * -HG *: Gene-by-lineage-specific rate heterogeneity modifiers.
 
 * -C... → *Global options*
-
     * -CS r: Random number generator seed.
-
     * -CE r: Precision of the Brent’s method for root-finding when sampling the multilocus coalescent. **_(Not for general usage)_**
 
 * -I c: Input configuration file.
 
 * -V [0,6]: Verbosity **(Note: the bigger the verbosity the slower *SimPhy* becomes. Levels over 3 may only make sense for debugging or study how *SimPhy* works.)**
-
-    * -V 0: Only warnings and errors
-
+    * -V 0: Only warnings and errors.
     * -V 1: Global settings summary, simulation progress per replicate (number of simulated gene trees), warnings and errors.
-
     * -V 2: Global settings summary, simulation progress per gene tree, warnings and errors.
-
-    * -V 3: Global settings summary, sampled settings per species, locus and gene trees, simulation progress per gene tree, warnings and errors.
-
+    * -V 3: Global settings summary, sampled settings per species , locus and gene trees, simulation progress per gene tree, warnings and errors.
     * -V 4: Global settings summary, sampled settings per species, locus and gene trees, simulation progress per gene tree, simulated trees, warnings and errors.
-
     * -V 5: Global settings summary, sampled settings per species, locus and gene trees, simulation progress detailing the internal algorithms (events), simulated trees, IO progress, warnings and errors.
-
     * -V 6: Global settings summary, sampled settings per species, locus and gene trees, simulation progress detailing the internal algorithms with the highest detail (event times, rejections, probabilities…), simulated trees, IO progress, warnings and errors.
 
 * -O...→ *Output parameters*
-
     * -O c: Common output prefix-name (for folders and files).
-
     * -OT b: Determines whether the species and locus tree branches are written in number of generations (0) or time units (1).
-
     * -OM b: Activates the tree mapping output.
-
     * -OD b: Activates the SQLite database output.
-
-    * -OP b: Activates logging of sampled options (see 5.3).
-
+    * -OP b: Activates logging of sampled options.
     * -OC b: Activates the logging of original command line parameters and input configuration files.
+    * -OL b: Activates the output of trees with internal nodes labelled by its post-order id starting in 0 ([[see 5.3|Manual#53-output-files]]).
+    * -ON b: Activates the output of the daughters file ([[see 5.3|Manual#53-output-files]]).
 
-    * -OL b: Activates the output of trees with internal nodes labeled by its post-order id starting in 0.
-
-    * -ON b: Activates the output of the daughters file.
 
 ###### *5.1.2 Sampling notation*
 
@@ -239,62 +191,60 @@ Example:
     <td>N:5,0.5</td>
   </tr>
 </table>
-
-
 Normal distribution with mean=5 and standard deviation=0.5
 
 <table>
   <tr>
-    <td>Distribution</td>
-    <td>Code</td>
-    <td>Parameter 1</td>
-    <td>Parameter 2</td>
-    <td>Parameter 3</td>
+    <td>**Distribution**</td>
+    <td>**Code**</td>
+    <td>**Parameter 1**</td>
+    <td>**Parameter 2**</td>
+    <td>**Parameter 3**</td>
   </tr>
   <tr>
-    <td>Point (fixed value)</td>
+    <td>*Point (fixed value)*</td>
     <td>F</td>
     <td>Value</td>
     <td></td>
     <td></td>
   </tr>
   <tr>
-    <td>Uniform</td>
+    <td>*Uniform*</td>
     <td>U</td>
     <td>Minimum (included)</td>
     <td>Maximum (excluded)</td>
     <td></td>
   </tr>
   <tr>
-    <td>Normal</td>
+    <td>*Normal*</td>
     <td>N</td>
     <td>Mean</td>
     <td>Scale</td>
     <td></td>
   </tr>
   <tr>
-    <td>Exponential</td>
+    <td>*Exponential*</td>
     <td>E</td>
     <td>Rate</td>
     <td></td>
     <td></td>
   </tr>
   <tr>
-    <td>Gamma</td>
+    <td>*Gamma*</td>
     <td>G</td>
     <td>Shape</td>
     <td>Scale</td>
     <td></td>
   </tr>
   <tr>
-    <td>Lognormal</td>
+    <td>*Lognormal*</td>
     <td>L</td>
     <td>Location</td>
     <td>Scale</td>
     <td></td>
   </tr>
   <tr>
-    <td>Lognormal * constant</td>
+    <td>*Lognormal * constant*</td>
     <td>SL</td>
     <td>Location</td>
     <td>Scale</td>
@@ -302,12 +252,9 @@ Normal distribution with mean=5 and standard deviation=0.5
   </tr>
 </table>
 
-
- 
-
 In order to increase the flexibility of the parameterization, these parameters can be interdependent (while the dependences do not generate loops), and are specified with their name.
 
-###### *5**.1.3 **Dependence between parameters*
+###### *5.1.3 Dependence between parameters*
 
 Dependence between parameters has been implemented in order to parameterize simulations in a hierarchical way. Thus, parameters sampled in the highest simulation layers can act as hyperparameters for lower layers, modulating any characteristic (mean, variance…) of the considered evolutionary process. This simulation strategy makes the downstream analysis of the data easier, since each study replicate (species tree) can have associated the expected intensity (for example) of the considered evolutionary process (e.g., replicates with low expected number of duplications vs replicates with high expected number of duplications). **Locus-tree simulation** (i.e., duplications, losses, transfers and gene conversions rates) and **substitution rate heterogeneity** relay by default in this characteristic. 
 
