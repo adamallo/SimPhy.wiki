@@ -207,7 +207,7 @@ In order to increase the flexibility of the parameterization, these parameters c
 
 ###### *5.1.3 Dependence between parameters*
 
-Dependence between parameters has been implemented in order to parameterize simulations in a hierarchical way. Thus, parameters sampled in the highest simulation layers can act as hyperparameters for lower layers, modulating any characteristic (mean, variance…) of the considered evolutionary process. This simulation strategy makes the downstream analysis of the data easier, since each study replicate (species tree) can have associated the expected intensity (for example) of the considered evolutionary process (e.g., replicates with low expected number of duplications vs replicates with high expected number of duplications). **Locus-tree simulation** (i.e., duplications, losses, transfers and gene conversions rates) and **substitution rate heterogeneity** relay by default in this characteristic. 
+Dependence between parameters has been implemented in order to parameterize simulations in a hierarchical way. Thus, parameters sampled in the highest simulation layers can act as hyperparameters for lower layers, modulating any characteristic (mean, variance…) of the considered evolutionary process. This simulation strategy makes the downstream analysis of the data easier, since each study replicate (species tree) can have associated the expected intensity (for example) of the considered evolutionary process (e.g., replicates with low expected number of duplications vs replicates with high expected number of duplications). **Locus-tree simulation** (i.e., duplication, loss, transfer and gene conversion rates) and **substitution rate heterogeneity** relay by default in this characteristic. 
 
 In the first case, genome-wide parameters (GB,GD,GT and GG) are sampled for each species tree from user-specified distributions, which model the variability of the evolutionary processes (i.e., duplication, loss, transfer, gene conversion) in our considered biological systems. These genome-wide values are subsequently used to parameterize the distributions to sample one rate per locus tree (LB,LD,LT and LG). This scheme allows some study replicates to have a much higher or lower expected number of events, but still variability among locus trees. The linkage between the hyperparameters (GB,GD,GT and GG) and parameters (LB,LD,LT and LG) is determined by the user, and therefore the first can modify different characteristics of the process (mean, variance…).
 
@@ -220,9 +220,9 @@ Example:
 </table>
 
 
-**Duplication rate:** The genome-wide parameter is sampled from an U(-25,-15) for each species tree. Then, this value is used as the meanlog to sample the birth rate from a lognormal with sdlog=0.4. Thus, the genome-wide parameter mainly determines the intensity of the duplication rate. **Transfer rate:** The genome-wide parameter is sampled from a Log-normal(-20,0.4) for each species tree, and this value is directly used for all locus trees. Therefore, the genome-wide parameter is determining the transfer rate, and variability among loci is not being considered. **Gene conversion rate:** The genome-wide parameter is sampled from a U(0.5,1) for each species tree, and then used as sdlog for a Log-normal with meanlog=-30. Thus, in this example the genome-wide parameter mainly controls the variance among locus trees of the transfer rate for each replicate.
+**Duplication rate:** The genome-wide parameter is sampled from an U(-25,-15) for each species tree. Then, this value is used as the meanlog to sample the birth rate from a lognormal with sdlog=0.4. Thus, the genome-wide parameter mainly determines the intensity of the duplication rate. **Transfer rate:** The genome-wide parameter is sampled from a Lognormal(-20,0.4) for each species tree, and this value is directly used for all locus trees. Therefore, the genome-wide parameter is determining the transfer rate, and variability among loci is not being considered. **Gene conversion rate:** The genome-wide parameter is sampled from a U(0.5,1) for each species tree, and then used as sdlog for a Lognormal with meanlog=-30. Thus, in this example the genome-wide parameter mainly controls the variance among locus trees of the transfer rate for each replicate.
 
-The substitution rate heterogeneity follows a similar strategy (see 6 for more details on the model). Thus, *SimPhy* incorporates genome-wide parameters for the three different kinds of heterogeneity (HS,HL,GP). For the species-specific and gene-family-specific heterogeneities these values (sampled per species tree) are used as the alpha parameter of a Gamma distribution with mean one, which is sampled to obtain multipliers per species tree branch (species-specific) or the whole locus tree (gene-family-specific) respectively. For the third kind of heterogeneity (gene-by-lineage-specific), there are two extra layers of complexity. Thus, the genome-wide value is used to parameterize a distribution (HH parameter), which is sampled per locus tree, and in turn is used to parameterize another distribution (HG parameter) sampled per each gene tree, which is finally used as alpha parameter to sample multipliers for each gene tree branch from a gamma distribution with mean one.
+Substitution rate heterogeneity follows a similar strategy ([[see 6 for more details on the model|Manual#6-the-simphy-model]]). Thus, *SimPhy* incorporates genome-wide parameters for the three different kinds of heterogeneity (HS,HL,GP). For the species-specific and gene-family-specific heterogeneities these values (sampled per species tree) are used as the alpha parameter of a Gamma distribution with mean one, which is sampled to obtain multipliers per species tree branch (species-specific) or the whole locus tree (gene-family-specific) respectively. For the third kind of heterogeneity (gene-by-lineage-specific), there are two extra layers of complexity. Thus, the genome-wide value is used to parameterize a distribution (HH parameter), which is sampled per locus tree, and in turn is used to parameterize another distribution (HG parameter) sampled per each gene tree, which is finally used as alpha parameter to sample multipliers for each gene tree branch from a gamma distribution with mean one.
 
 Example:
 
@@ -233,7 +233,7 @@ Example:
 </table>
 
 
-**Species-specific** and **gene-family-specific** genome-wide parameters are sampled from a Log-normal(1.5,1) and Log-normal(1.2,1) respectively, and then used as alpha parameter of a Gamma distribution to sample the substitution rate multipliers. The genome-wide parameter for the **gene-by-lineage-specific** heterogeneity is sampled from a U(1,2) for each species tree. Afterwards, this value parametrizes the meanlog of Log-normal with sdlog=1, sampled per locus tree. This value is used as the alpha parameter for the Gamma distribution sampled to get the multipliers for each gene tree branch. Therefore the variability among gene trees coming from the same locus tree is not considered.  
+**Species-specific** and **gene-family-specific** genome-wide parameters are sampled from a Lognormal(1.5,1) and Lognormal(1.2,1) respectively, and then used as alpha parameter of a Gamma distribution to sample the substitution rate multipliers. The genome-wide parameter for the **gene-by-lineage-specific** heterogeneity is sampled from a U(1,2) for each species tree. Afterwards, this value parametrizes the meanlog of Lognormal with sdlog=1, sampled per locus tree. This value is used as the alpha parameter for the Gamma distribution sampled to get the multipliers for each gene tree branch. Therefore the variability among gene trees coming from the same locus tree is not considered.  
 
 Apart from this hierarchical dependences, any parameter can be linked to any other, as far as they can be sampled (i.e., there is no closed loops).
 
@@ -250,7 +250,7 @@ Loss rate linked to the duplication rate.
 
 ###### *5.1.4 Configuration file format*
 
-The configuration file has been designed as a proxy for the command-line arguments. Therefore, it follows the same command-line-option-like format (see 5.1.1) but with each parameter placed in a different line. Moreover, text can be commented out just preceding it with "//". You can find an example configuration file (SimPhy_controlfile.conf) in the *SimPhy* distribution.
+The configuration file has been designed as a proxy for the command-line arguments. Therefore, it follows the same command-line-option-like format ([[see 5.1.1|Manual#511-input-parameters]]) but with each parameter placed in a different line. Moreover, text can be commented out just preceding it with "//". You can find an example configuration file ([SimPhy_controlfile.conf](https://github.com/adamallo/SimPhy/blob/master/configuration_files/SimPhy_controlfile.conf)) in the *SimPhy* repository/release.
 
 ###### *5.1.5 Environmental Variables*
 
@@ -268,9 +268,9 @@ Some technical parameters, only related to the computational implementation, can
 
 *SIMPHY_MAXIT*: Maximum number of iterations. This limit is used across in order to avoid infinite loops. You may need to increase it for very large simulation studies (uncommon, please do not modify it unless *SimPhy* suggests to do so).
 
-*SIMPHY_FLOATPREC*: Maximum difference between two floats to be considered as equal. This value is used to perform the input tree ultrametricity test. You may need to lower it in case you input trees generated with programs with low float precision.
+*SIMPHY_FLOATPREC*: Maximum difference between two floats to be considered as equal. This value is used to perform the input tree ultrametricity test. You may need to lower it if you generated input trees with programs with low float precision.
 
-###### 5.2 Input tree files
+###### *5.2 Input tree files*
 
 If needed, starting trees (either species or locus trees) can be directly specified by the user. Note that certain **branch specific parameters** can be also defined (see below). When specifying the tree as a command-line parameter, a modified Newick tree format must be used (-S or -L).  When specifying a tree-file (-SR or -LR) a Nexus tree format must be used.
 
@@ -278,42 +278,15 @@ If needed, starting trees (either species or locus trees) can be directly specif
 
 *SimPhy* uses an extended version of the original Newick tree format (see [http://evolution.genetics.washington.edu/phylip/newicktree.html](http://evolution.genetics.washington.edu/phylip/newicktree.html)) in order to indicate **branch specific parameters**:  
 
-<table>
-  <tr>
-    <td>Code</td>
-    <td>Extended Newick species/locus tree 
-branch specific parameters</td>
-  </tr>
-  <tr>
-    <td>:</td>
-    <td>Branch length (number of generations)</td>
-  </tr>
-  <tr>
-    <td>*</td>
-    <td>Substitution rate multiplier</td>
-  </tr>
-  <tr>
-    <td>~</td>
-    <td>Generation time multiplier</td>
-  </tr>
-  <tr>
-    <td>#</td>
-    <td>Population size</td>
-  </tr>
-  <tr>
-    <td>/</td>
-    <td>Number of individuals (restricted to external branches)</td>
-  </tr>
-  <tr>
-    <td>%</td>
-    <td>Node kind (0=Speciation, 1=Duplication, 2=Loss, 3=Transfer donor, 4=Transfer acceptor, 5=Gene conversion donor, 6=Gene conversion aceptor) (restricted to locus trees)</td>
-  </tr>
-  <tr>
-    <td>_</td>
-    <td>Locus unique id (restricted to locus trees)</td>
-  </tr>
-</table>
-
+Code | Extended Newick species/locus tree branch specific parameters
+:-----:|----------------------------------- 
+: | Branch length (number of generations)
+* | Substitution rate multiplier
+~ | Generation time multiplier
+# | Population size
+/ | Number of individuals (**restricted to external branches**)
+% | Node kind (0=Speciation, 1=Duplication, 2=Loss, 3=Transfer donor, 4=Transfer acceptor, 5=Gene conversion donor, 6=Gene conversion receptor) (**restricted to locus trees**)
+_ | Locus unique id (**restricted to locus trees**)
 
 Example:
 
@@ -323,10 +296,9 @@ Example:
   </tr>
 </table>
 
+A→Branch length=20 generations; B→Branch length=20 generations, two individuals; AB→Branch length=15 generations, Effective population size=300, Generation time= twice the global; C→Branch length=50 generations. **Note that  this tree is ultrametric in time units ([[see 5.2.3|Manual#523-specieslocus-input-tree-requirements]]).**
 
-A→Branch length=20 generations; B→Branch length=20 generations, two individuals; AB→Branch length=15 generations, Effective population size=300, Generation time= twice the global; C→Branch length=50 generations. **Note that  this tree is ultrametric in time units (see 5.2.3).**
-
-*5**.2.2 Input files: Nexus tree format*
+###### *5.2.2 Input files: Nexus tree format*
 
 The same branch specific parameters have been implemented in nexus trees as branch comments ([&param1=x,param2=y…]).
 
