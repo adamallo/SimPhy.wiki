@@ -193,64 +193,15 @@ Example:
 </table>
 Normal distribution with mean=5 and standard deviation=0.5
 
-<table>
-  <tr>
-    <td>**Distribution**</td>
-    <td>**Code**</td>
-    <td>**Parameter 1**</td>
-    <td>**Parameter 2**</td>
-    <td>**Parameter 3**</td>
-  </tr>
-  <tr>
-    <td>*Point (fixed value)*</td>
-    <td>F</td>
-    <td>Value</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*Uniform*</td>
-    <td>U</td>
-    <td>Minimum (included)</td>
-    <td>Maximum (excluded)</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*Normal*</td>
-    <td>N</td>
-    <td>Mean</td>
-    <td>Scale</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*Exponential*</td>
-    <td>E</td>
-    <td>Rate</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*Gamma*</td>
-    <td>G</td>
-    <td>Shape</td>
-    <td>Scale</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*Lognormal*</td>
-    <td>L</td>
-    <td>Location</td>
-    <td>Scale</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*Lognormal * constant*</td>
-    <td>SL</td>
-    <td>Location</td>
-    <td>Scale</td>
-    <td>Multiplier</td>
-  </tr>
-</table>
+Distribution | Code | Parameter 1 | Parameter 2 | Parameter 3
+--------------|------|-------------|-------------|-------------
+*Point (fixed value)*|F|Value||
+*Uniform*|U|Minimum (included)|Maximum (excluded)|
+*Normal*|N|Mean|Scale|
+*Exponential*|E|Rate|||
+*Gamma*|G|Shape|Scale|
+*Lognormal*|L|Location|Scale|
+*Lognormal * constant*|SL|Location|Scale|Multiplier
 
 In order to increase the flexibility of the parameterization, these parameters can be interdependent (while the dependences do not generate loops), and are specified with their name.
 
