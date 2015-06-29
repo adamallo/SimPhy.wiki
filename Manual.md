@@ -583,74 +583,40 @@ Set up example for Mac OS X:
 
 The INDELible_wrapper.pl uses a configuration file in which the user can specify different models for different loci (i.e., partitions). These simulations can be run in parallel if GNU Parallel ([[Tange, 2011|Manual#8-references]]) is available in your system. In order to increase the flexibility of this script, any numeric parameter can be specified using the same *sampling notation* explained above ([[see 5.1.2|Manual#512-sampling-notation]]), preceded by the dollar symbol and between parenthesis (e.g.,"$(U:10-20)"). Apart from the univariate distributions previously explained ([[see 5.1.2|Manual#512-sampling-notation]]), some multivariate distributions are also allowed:
 
-<table>
-  <tr>
-    <td>Distribution</td>
-    <td>Code</td>
-    <td>Parameters</td>
-  </tr>
-  <tr>
-    <td>k-dimensional Dirichlet</td>
-    <td>D</td>
-    <td>(1,2,...,k)</td>
-  </tr>
-  <tr>
-    <td>k-dimensional Dirichlet with support relative to the latest element X(x1xk,x2xk,...,xk-1xk)</td>
-    <td>RD</td>
-    <td>(1,2,...,k)</td>
-  </tr>
-</table>
-
-
- 
+| Distribution | Code | Parameters |
+|--------------|------|------------|
+| k-dimensional Dirichlet | D | (1,2,...,k) |
+| k-dimensional Dirichlet with support relative to the latest element | RD | (1,2,...,k) |
 
 To properly set up the INDELible_wrapper configuration file users should refer first to INDELible’s manual ([http://abacus.gene.ucl.ac.uk/software/indelible/manual/](http://abacus.gene.ucl.ac.uk/software/indelible/manual/)). This file must include these blocks:
 
 * [TYPE]: 1 block 
-
 * [SETTINGS]: optional block
-
 * [MODEL] and/or [SIMPHY-UNLINKED-MODEL]: at least 1 block 
-
 * [SIMPHY-PARTITIONS]: at least 1 block
-
 * [SIMPHY-EVOLVE]: 1 block
 
 Including other type of blocks will result in an error message.
 
-[TYPE], [SETTINGS] and [MODEL] blocks use the standard INDELible specification, but also accept parameters in *sampling notation *(see *5.1.2*). 
+[TYPE], [SETTINGS] and [MODEL] blocks use the standard INDELible specification, but also accept parameters in *sampling notation* ([[see 5.1.2|Manual#512-sampling-notation]]). 
 
 A [SIMPHY-UNLINKED-MODEL] block is the same as a [MODEL] block except for the fact that parameter values inside this type of block will be sampled de novo for each gene family. Note that in the case of a [MODEL] block the parameter values specified will be the same for all gene families in a given replicate.
 
-<table>
-  <tr>
-    <td>[SIMPHY-UNLINKED-MODEL] modelA 
-        [submodel] HKY $(e:1) // HKY with kappa sampled for every gene family with parameter=1.
-        [statefreq] $(d:1,1,1,1)  // frequencies for T C A G sampled from a Dirichlet (1,1,1,1)</td>
-  </tr>
-</table>
-
+Example:
+    [SIMPHY-UNLINKED-MODEL] modelA 
+    [submodel] HKY $(e:1) // HKY with kappa sampled for every gene family with parameter=1.
+        [statefreq] $(d:1,1,1,1)  // frequencies for T C A G sampled from a Dirichlet (1,1,1,1)
 
 A [SIMPHY-PARTITIONS] block is used for each set of loci that will follow the same model (i.e., partition). Each block defines the name of the partition, the proportion of (consecutive) trees included in this partition and the sequence length at the root (fixed or sampled). For example:
 
-<table>
-  <tr>
-    <td>[SIMPHY-PARTITIONS] simple [0.50 modelA $(n:1000,100)] // The first half of the gene families will evolve under modelA. Their sequence lengths are sampled from a Normal with mean=1000 and sd=100.
-[SIMPHY-PARTITIONS] complex [0.50 modelB 500] // The second half of the gene families will evolve under modelB. Their sequence lengths will be 500 bp in all cases.</td>
-  </tr>
-</table>
-
+    [SIMPHY-PARTITIONS] simple [0.50 modelA $(n:1000,100)] // The first half of the gene families will evolve under modelA. Their sequence lengths are sampled from a Normal with mean=1000 and sd=100.
+    [SIMPHY-PARTITIONS] complex [0.50 modelB 500] // The second half of the gene families will evolve under modelB. Their sequence lengths will be 500 bp in all cases.
 
 A [SIMPHY-EVOLVE] block includes two options, the number of replicates, and the filename prefix. For example: 
 
-<table>
-  <tr>
-    <td>[SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).</td>
-  </tr>
-</table>
+    [SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.)
 
-
-*SimPhy* includes two configuration file examples: "configuration_files/INDELible_control.txt" and “configuration_files/INDELible_complex.txt”.
+*SimPhy* includes two configuration file examples: "[configuration_files/INDELible_control.txt](https://github.com/adamallo/SimPhy/blob/master/configuration_files/INDELible_control.txt)" and “[configuration_files/INDELible_complex.txt](https://github.com/adamallo/SimPhy/blob/master/configuration_files/INDELible_complex.txt)”.
 
 ##### 5.4 Examples
 
