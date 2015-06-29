@@ -138,7 +138,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
     * -SG *: Tree-wide generation time.
 
 * -L... → *Locus tree parameters*
-    * -L c: Locus tree (modified Newick format) ([[see 5.2.1|Manual#521-input-files-newick-tree-format]]).
+    * -L c: Locus tree (extended Newick format) ([[see 5.2.1|Manual#521-input-files-newick-tree-format]]).
     * -LR c: Nexus file containing locus trees ([[see 5.2.2|Manual#522-input-files-nexus-tree-format]]).
     * -LB *: Duplication rate (events/generation).
     * -LD *: Loss rate (events/generation).
