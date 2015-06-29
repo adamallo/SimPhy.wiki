@@ -603,6 +603,7 @@ Including other type of blocks will result in an error message.
 A [SIMPHY-UNLINKED-MODEL] block is the same as a [MODEL] block except for the fact that parameter values inside this type of block will be sampled de novo for each gene family. Note that in the case of a [MODEL] block the parameter values specified will be the same for all gene families in a given replicate.
 
 Example:
+
     [SIMPHY-UNLINKED-MODEL] modelA 
     [submodel] HKY $(e:1) // HKY with kappa sampled for every gene family with parameter=1.
         [statefreq] $(d:1,1,1,1)  // frequencies for T C A G sampled from a Dirichlet (1,1,1,1)
@@ -622,46 +623,31 @@ A [SIMPHY-EVOLVE] block includes two options, the number of replicates, and the 
 
 -**Test case**: We will simulate 100 species trees with fixed height (1M generations) and variable number of taxa (U(20,49)), with fixed rates of duplication, loss and transfer (0.5 events per 1M generation), with U(10,99) locus trees per replicate and one gene tree per each. The effective population size (10000) and the substitution rate (0.00001) are fixed. Every possible output file will be written and placed in the directory "SimPhy_test".
 
-<table>
-  <tr>
-    <td>simphy -sb f:0.000001 -ld f:0.0000005 -lb f:0.0000005 -lt f:0.0000005 -rs 100 -rl U:10,100 -rg 1 -o SimPhy_test -sp f:10000 -su f:0.00001 -sg f:1 -sl U:20,50 -st f:1000000 -om 1 -v 2 -od 1 -op 1 -oc 1 -on 1 -cs 22 </td>
-  </tr>
-</table>
+`simphy -sb f:0.000001 -ld f:0.0000005 -lb f:0.0000005 -lt f:0.0000005 -rs 100 -rl U:10,100 -rg 1 -o SimPhy_test -sp f:10000 -su f:0.00001 -sg f:1 -sl U:20,50 -st f:1000000 -om 1 -v 2 -od 1 -op 1 -oc 1 -on 1 -cs 22`
 
-
--**INDELible_wrapper.pl for the Test case: **We will simulate one DNA alignment for every gene trees simulated. For each simulation replicate (i.e, for each species tree), 80% of the gene families will evolve under independent HKY models with kappa parameters coming from an Exponential(1) and equilibrium base frequencies from a Dirichlet (1,1,1,1). The remaining 20% gene families will evolve under a single GTR model (parameter values sampled once), with rates  following a Dirichlet (6,16,2,8,20,4) scaled with the last rate (INDELible requirement), and equilibrium base frequencies sampled from a Dirichlet (1,1,1,1). Among-site rate-heterogeneity is modeled using a continuous gamma with shape sampled from an Exponential (2). Indels are simulated using a Zipfian distribution with parameter uniformly sampled from 1.5 to 2, and limited to gaps of size 10, with indel rate uniformly sampled from 0.001 to 0.002. Alignments for the first 80% gene families will have their length sampled from a Normal(1000,100), while the remaining ones will have their root sequence lengths sampled from a Normal(1000,10). One alignment will be generated per each gene tree and  saved in files prefixed by "alignment". If GNU Parallel is available, two CPU cores will be used to simulate the sequences.
+-**INDELible_wrapper.pl for the Test case:** We will simulate one DNA alignment for every gene trees simulated. For each simulation replicate (i.e, for each species tree), 80% of the gene families will evolve under independent HKY models with kappa parameters coming from an Exponential(1) and equilibrium base frequencies from a Dirichlet (1,1,1,1). The remaining 20% gene families will evolve under a single GTR model (parameter values sampled once), with rates  following a Dirichlet (6,16,2,8,20,4) scaled with the last rate (INDELible requirement), and equilibrium base frequencies sampled from a Dirichlet (1,1,1,1). Among-site rate-heterogeneity is modeled using a continuous gamma with shape sampled from an Exponential (2). Indels are simulated using a Zipfian distribution with parameter uniformly sampled from 1.5 to 2, and limited to gaps of size 10, with indel rate uniformly sampled from 0.001 to 0.002. Alignments for the first 80% gene families will have their length sampled from a Normal(1000,100), while the remaining ones will have their root sequence lengths sampled from a Normal(1000,10). One alignment will be generated per each gene tree and  saved in files prefixed by "alignment". If GNU Parallel is available, two CPU cores will be used to simulate the sequences.
 
 Execution code:
 
-<table>
-  <tr>
-    <td>./scripts/INDELIble_wrapper.pl SimPhy_test configuration_files/INDELible_complex.txt 22 2</td>
-  </tr>
-</table>
-
+`./scripts/INDELIble_wrapper.pl SimPhy_test configuration_files/INDELible_complex.txt 22 2`
 
 Configuration file:
 
-<table>
-  <tr>
-    <td>[TYPE] NUCLEOTIDE 1     // DNA using algorithm 1
-[SETTINGS]
+    [TYPE] NUCLEOTIDE 1     // DNA using algorithm 1
+    [SETTINGS]
         [fastaextension] fasta  // Fasta files with .fasta extension
-[MODEL] complex_common //Shared by all the trees that use it (parameter values sampled only once per study replicate)
+    [MODEL] complex_common //Shared by all the trees that use it (parameter values sampled only once per study replicate)
         [submodel] GTR $(rd:6,16,2,8,20,4) // GTR with rates from a Dirichlet (6,16,2,8,20,4) scaled with the last rate (5 parameters to INDELible)
         [statefreq] $(d:1,1,1,1) // Equilibrium frequencies sampled from a Dirichlet (1,1,1,1)
         [rates] 0 $(e:2) 0 // Site-specific rate heterogeneities: 0 p-inv, alpha from an E(2) and using a continuous gamma distribution.
         [indelmodel] POW $(u:1.5,2) 10 // Zipfian distribution with a parameter from 1.5 to 2 and a fixed maximum indel size of 10 nucleotides.
         [indelrate] $(u:0.001,0.002) // Insertion rate= deletion rate, ranging from 0.001 to 0.002 times the substitution rate.
-[SIMPHY-UNLINKED-MODEL] simple_unlinked // Unlinked model (it will generate independent models for each tree using it, sampling parameter values for each of them)
+    [SIMPHY-UNLINKED-MODEL] simple_unlinked // Unlinked model (it will generate independent models for each tree using it, sampling parameter values for each of them)
         [submodel] HKY $(e:1) // HKY with kappa sampled for every tree from an E(1)
         [statefreq] $(d:1,1,1,1)  // frequencies for T C A G sampled from a Dirichlet (1,1,1,1)
-[SIMPHY-PARTITIONS] simple [0.50 simple_unlinked $(n:1000,100)] // The first half of the gene families will evolve under their own model originated by sampling the model simple_unlinked. Their sequence lengths are sampled from a Normal with mean=1000 and sd=100.
-[SIMPHY-PARTITIONS] complex [0.50 complex_common 500] // The second half of the gene families will evolve under the model "complex_common". Their sequence lengths will be 500 bp in all cases.
-[SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).</td>
-  </tr>
-</table>
-
+    [SIMPHY-PARTITIONS] simple [0.50 simple_unlinked $(n:1000,100)] // The first half of the gene families will evolve under their own model originated by sampling the model simple_unlinked. Their sequence lengths are sampled from a Normal with mean=1000 and sd=100.
+    [SIMPHY-PARTITIONS] complex [0.50 complex_common 500] // The second half of the gene families will evolve under the model "complex_common". Their sequence lengths will be 500 bp in all cases.
+    [SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).
 
 -**Complex parameterization example**: 100 replicates (i.e., 100 species trees) will be simulated. Genome-wide parameters will be sampled for each one: substitution rate (from an Exponential with rate=1E7), generation time (one generation per time unit), effective population size (from a Lognormal with meanlog=-14 and sdlog=1), duplication parameter (uniform -25 to -15), horizontal gene transfer parameter (linked to the duplication parameter), species specific heterogeneity parameter (Lognormal, meanlog=1.5, sdlog=1) and locus specific rate heterogeneity (Lognormal, meanlog=1.2, sdlog=1). 
 
@@ -669,22 +655,17 @@ For the simulation of the species tree three parameters will be sampled, the spe
 
 The number of gene families or loci will be sampled from a uniform 10-500. The duplication rate will be obtained from a Lognormal distribution, with a meanlog given by the genome-wide duplication parameter and sdlog=0.4. The horizontal gene transfer rate is parameterized in the same way as the duplication rate (meanlog=genome-wide transfer parameter, sdlog=0.4), but both will be kept as independent parameters. The loss rate is forced to be the same as the duplication rate (i.e., they are linked). The simulation of horizontal gene transfers is set to be distance dependent (i.e., it will more likely to happen between closely related lineages). The substitution rate associated to the branches of the locus tree will be scaled by a multiplier sampled from a Gamma with both shape and rate given by the genome-wide locus specific heterogeneity parameter.
 
-Substitution rate multipliers will be sampled from a Lognormal (meanlog=1.4,sdlog=1) for every branch of the gene tree, and used to introduce among-lineage rate variation. In this example the expected gene-branch-specific substitution rate heterogeneity will be the same across species and gene families  (otherwise we would need to introduce additional (hyper) parameters, as explained in 4.1.1). Several output files will be produced and placed in the directory "SimPhy_complex".
+Substitution rate multipliers will be sampled from a Lognormal (meanlog=1.4,sdlog=1) for every branch of the gene tree, and used to introduce among-lineage rate variation. In this example the expected gene-branch-specific substitution rate heterogeneity will be the same across species and gene families  (otherwise we would need to introduce additional (hyper) parameters, as explained [[in 5.1.3|Manual#513-dependence-between-parameters]]). Several output files will be produced and placed in the directory "SimPhy_complex".
 
-<table>
-  <tr>
-    <td>simphy -rs 100 -rl u:10,501 -rg 1 -sb l:-14,1 -sl u:10,51 -st u:100000,10000000 -si u:1,6 -so l:0,0.1 -gb u:-25,-15 -gt f:gb -ld l:gb,0.4 -lb f:ld -lt l:gt,0.4 -lk 1 -sp l:12,0.5 -sg f:1 -hs l:1.5,1 -hl l:1.2,1 -hg l:1.4,1 -su e:10000000 -o SimPhy_complex -om 1 -v 1 -od 1 -cs 22</td>
-  </tr>
-</table>
+`simphy -rs 100 -rl u:10,501 -rg 1 -sb l:-14,1 -sl u:10,51 -st u:100000,10000000 -si u:1,6 -so l:0,0.1 -gb u:-25,-15 -gt f:gb -ld l:gb,0.4 -lb f:ld -lt l:gt,0.4 -lk 1 -sp l:12,0.5 -sg f:1 -hs l:1.5,1 -hl l:1.2,1 -hg l:1.4,1 -su e:10000000 -o SimPhy_complex -om 1 -v 1 -od 1 -cs 22`
 
-
-#### 6. The SimPhy model
+#### 6. The *SimPhy* model
 
 *SimPhy* implements a hierarchical phylogenetic model in which gene trees evolve inside locus trees, which in turn evolve along a species tree, similarly to the DLCoal model (Rasmussen and Kellis, 2012). In general, we refer to "species" as any diverging, interbreeding group of individuals regardless of its taxonomic rank 	
 
 The **species tree** depicts the evolutionary history of the sampled organisms. Its internal nodes represent speciations, while branches reflect the population history between them. Thus, branches inform about the effective population size (Ne, usually represented as branch width), number of generations and time. 
 
-The **l****ocus trees** represent the evolutionary history of the loci sampled from a given gene family, and is embedded within the species tree. Internal nodes represent either genetic divergence due to speciation or locus-level events like duplications, losses or horizontal gene transfers, while branches reflect the history of loci populations, and consequently contain information for Ne, number of generations and time, in the same way as the species tree. 
+The **locus trees** represent the evolutionary history of the loci sampled from a given gene family, and is embedded within the species tree. Internal nodes represent either genetic divergence due to speciation or locus-level events like duplications, losses or horizontal gene transfers, while branches reflect the history of loci populations, and consequently contain information for Ne, number of generations and time, in the same way as the species tree. 
 
 The **gene trees** represent the evolutionary history of the sampled gene copies that evolve inside a locus tree. Gene tree nodes indicate coalescent events, while branches represent the expected number of substitutions per site. 
 
