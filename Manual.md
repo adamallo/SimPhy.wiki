@@ -4,7 +4,8 @@
 
 #### 2. Citation
 
-Please, if you use *SimPhy*, cite: 
+Please, if you use *SimPhy*, cite:
+
 **SimPhy: Phylogenomic Simulation of Gene, Locus and Species Trees**. Diego Mallo, Leonardo de Oliveira Martins, David Posada. bioRxiv doi: http://dx.doi.org/10.1101/021709
 
 #### 3. Getting help
