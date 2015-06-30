@@ -155,7 +155,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
     * -HG *: Gene-by-lineage-specific rate heterogeneity modifiers.
 
 * -C... → *Global options*
-    * -CS r: Random number generator seed.
+    * -CS i: Random number generator seed.
     * -CE r: Precision of the Brent’s method for root-finding when sampling the multilocus coalescent. **_(Not for general usage)_**
 
 * -I c: Input configuration file.
