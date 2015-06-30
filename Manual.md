@@ -333,7 +333,7 @@ Species and locus trees are written in Newick format, with branch lengths in num
 
 ###### *5.3.2 Daughters output file format*
 
-The daughters file identify the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
+The daughters file identifies the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
 
 ###### *5.3.3 Species tree / locus tree mapping format*
 
