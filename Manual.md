@@ -233,7 +233,7 @@ Example:
 </table>
 
 
-**Species-specific** and **gene-family-specific** genome-wide parameters are sampled from a Lognormal(1.5,1) and Lognormal(1.2,1) respectively, and then used as alpha parameter of a Gamma distribution to sample the substitution rate multipliers. The genome-wide parameter for the **gene-by-lineage-specific** heterogeneity is sampled from a U(1,2) for each species tree. Afterwards, this value parametrizes the meanlog of Lognormal with sdlog=1, sampled per locus tree. This value is used as the alpha parameter for the Gamma distribution sampled to get the multipliers for each gene tree branch. Therefore the variability among gene trees coming from the same locus tree is not considered.  
+**Species-specific** and **gene-family-specific** genome-wide parameters are sampled from a Lognormal(1.5,1) and Lognormal(1.2,1) respectively, and then used as alpha parameter of a Gamma distribution to sample the substitution rate multipliers. The genome-wide parameter for the **gene-by-lineage-specific** heterogeneity is sampled from a U(1,2) for each species tree. Afterwards, this value parameterizes the meanlog of Lognormal with sdlog=1, sampled per locus tree. This value is used as the alpha parameter for the Gamma distribution sampled to get the multipliers for each gene tree branch. Therefore the variability among gene trees coming from the same locus tree is not considered.  
 
 Apart from this hierarchical dependences, any parameter can be linked to any other, as far as they can be sampled (i.e., there is no closed loops).
 
