@@ -176,7 +176,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
     * -OD b: Activates the SQLite database output.
     * -OP b: Activates logging of sampled options.
     * -OC b: Activates the logging of original command line parameters and input configuration files.
-    * -OL b: Activates the output of trees with internal nodes labelled by its post-order id starting from 0 ([[see 5.3|Manual#53-output-files]]).
+    * -OL b: Activates the output of trees with internal nodes labeled by its post-order id starting from 0 ([[see 5.3|Manual#53-output-files]]).
     * -ON b: Activates the output of the daughters file ([[see 5.3|Manual#53-output-files]]).
 
 
@@ -343,9 +343,9 @@ The species tree / locus tree mapping is returned as a table with one row per lo
 
 The locus tree / gene tree mapping is also saved as a table with one row per gene tree node (post-ordered) and 3 tabulated columns indicating the gene tree node, locus id and corresponding locus tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting from 0).
 
-###### *5.3.5 Automatic leaf labelling format*
+###### *5.3.5 Automatic leaf labeling format*
 
-Locus tree leaves are automatically labelled using modifications to the species name in order to indicate both the species and locus, following the scheme "species_locusid", while gene tree leaves also indicate the individual “species_locusid_individualid”. Locus trees may also contain lost leaves. In this case the scheme indicates both the evolutionary event that generated them and the corresponding species tree node id “event-streenodeid”. More than one lost leave can pertain to the same species tree node, and consequently some leaves can have the same name. When using the outgroup addition option ([[see 5.1.1|Manual#511-input-parameters]]) the outgroup species is called “0”.
+Locus tree leaves are automatically labeled using modifications to the species name in order to indicate both the species and locus, following the scheme "species_locusid", while gene tree leaves also indicate the individual “species_locusid_individualid”. Locus trees may also contain lost leaves. In this case the scheme indicates both the evolutionary event that generated them and the corresponding species tree node id “event-streenodeid”. More than one lost leave can pertain to the same species tree node, and consequently some leaves can have the same name. When using the outgroup addition option ([[see 5.1.1|Manual#511-input-parameters]]) the outgroup species is called “0”.
 
 ###### *5.3.6 DB schema*
 
