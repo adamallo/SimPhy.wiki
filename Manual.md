@@ -176,7 +176,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
     * -OD b: Activates the SQLite database output.
     * -OP b: Activates logging of sampled options.
     * -OC b: Activates the logging of original command line parameters and input configuration files.
-    * -OL b: Activates the output of trees with internal nodes labelled by its post-order id starting in 0 ([[see 5.3|Manual#53-output-files]]).
+    * -OL b: Activates the output of trees with internal nodes labelled by its post-order id starting from 0 ([[see 5.3|Manual#53-output-files]]).
     * -ON b: Activates the output of the daughters file ([[see 5.3|Manual#53-output-files]]).
 
 
@@ -337,11 +337,11 @@ The daughters file identify the root nodes of the different subtrees modeled by 
 
 ###### *5.3.3 Species tree / locus tree mapping format*
 
-The species tree / locus tree mapping is returned as a table with one row per locus tree node (post-ordered) and 4 tabulated columns indicating the locus tree node, locus id, evolutionary event and corresponding species tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting at 0). The evolutionary event indicates if an internal node is either a regular leaf (leaf) or a lost leaf, either by a regular loss (Loss) or reception of either a transfer (Rtransf) or gene conversion (Rgc). However, internal nodes can correspond to a speciation (Sp), duplication (Dup), transfer (Transf) or gene conversion (Gconv).
+The species tree / locus tree mapping is returned as a table with one row per locus tree node (post-ordered) and 4 tabulated columns indicating the locus tree node, locus id, evolutionary event and corresponding species tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting from 0). The evolutionary event indicates if an internal node is either a regular leaf (leaf) or a lost leaf, either by a regular loss (Loss) or reception of either a transfer (Rtransf) or gene conversion (Rgc). However, internal nodes can correspond to a speciation (Sp), duplication (Dup), transfer (Transf) or gene conversion (Gconv).
 
 ###### *5.3.4 Locus tree / gene tree mapping format*
 
-The locus tree / gene tree mapping is also saved as a table with one row per gene tree node (post-ordered) and 3 tabulated columns indicating the gene tree node, locus id and corresponding locus tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting at 0).
+The locus tree / gene tree mapping is also saved as a table with one row per gene tree node (post-ordered) and 3 tabulated columns indicating the gene tree node, locus id and corresponding locus tree node. Nodes are identified using either its quoted name (external nodes) or a post-ordered id (starting from 0).
 
 ###### *5.3.5 Automatic leaf labelling format*
 
