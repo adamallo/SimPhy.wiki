@@ -619,7 +619,7 @@ A [SIMPHY-EVOLVE] block includes two options, the number of replicates, and the 
 
 *SimPhy* includes two configuration file examples: "[configuration_files/INDELible_control.txt](https://github.com/adamallo/SimPhy/blob/master/configuration_files/INDELible_control.txt)" and “[configuration_files/INDELible_complex.txt](https://github.com/adamallo/SimPhy/blob/master/configuration_files/INDELible_complex.txt)”.
 
-##### 5.4 Examples
+##### 5.5 Examples
 
 **Test case**: We will simulate 100 species trees with fixed height (1M generations) and variable number of taxa (U(20,49)), with fixed rates of duplication, loss and transfer (0.5 events per 1M generation), with U(10,99) locus trees per replicate and one gene tree per each. The effective population size (10000) and the substitution rate (0.00001) are fixed. Every possible output file will be written and placed in the directory "SimPhy_test".
 
