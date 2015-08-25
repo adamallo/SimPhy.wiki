@@ -691,6 +691,14 @@ All these processes but speciation are considered independently for each gene fa
 
 Our model builds upon the multispecies coalescent model ([[Rannala and Yang, 2003|Manual#8-references]]) inheriting the same assumptions: each branch of the species tree is composed by a perfect Wright-Fisher population (fixed population size, non-overlapping generations, random mating, neutrality), no recombination within loci and free recombination between loci. Moreover, locus tree events (duplication, transfers and conversions) generate coalescent bounds –since they just originally affect one individual– and therefore generate subtrees modeled by the bounded multispecies coalescent ([[Rasmussen and Kellis, 2012|Manual#8-references]]). We assume that these events (together with losses) either get fixed or extinct in the population. The locus tree is described by a birth-death process modeling duplication and losses –parameterized by a birth and a death rate per generation– coupled with two pure birth  processes that respectively describe the transference of genetic material and gene conversion events –parameterized by their own rate and the state of the birth-death process. Thus, populations with more loci per species branch are more likely to transfer genetic material –thus keeping constant the transfer probability per locus. *SimPhy* incorporates two HGT model variants, one in which the transfer receptor is randomly chosen form the candidates and another that takes into account the evolutionary distance between donors and candidate receptors (reception probability inversely proportional to the distance).
 
+*Model levels:*
+
+| Tree    | Nodes                    | Edge Lengths                |Width|         Simulation strategy          |
+|---------|--------------------------|-----------------------------|-----|--------------------------------------|
+| Species | Speciations              | Elapsed time (gens or time) | Ne  |   Yule,Birth-Death or user defined   |
+| Locus   | Speciation,GDL,HGT,GC    | Elapsed time (gens or time) | Ne  | Birth-Death + 2 Pure-Birth processes |
+| Gene    | Coalescences             | Exp. nº of subs per site    | N/A | Multispecies + Multilocus coalescent |
+
 *Relaxed clocks*
 
 As described above, species, locus and gene trees are ultrametric. In order to relax the molecular clock and perform more realistic simulations, *SimPhy* incorporates different sources of rate heterogeneity: species-specific, locus-specific and gene-by-lineage-specific. 
