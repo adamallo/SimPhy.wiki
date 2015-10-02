@@ -677,19 +677,19 @@ This model encompasses seven evolutionary processes defined as follows:
 
 * **Extinction**: disappearance of a species.
 
-* **Gene duplication**: copy of one gene into a new locus in every individual of the population (i.e., we assume no duplication polymorphism). 
+* **Gene duplication**: copy of one gene into a new locus in one individual of the population, which gets fixed in the sample (i.e., we assume no duplication polymorphism). 
 
-* **Gene loss**: deletion of one gene in every individual of the population (i.e., we assume no loss polymorphism).
+* **Gene loss**: deletion of one gene in one individual of the population, which gets fixed in the sample (i.e., we assume no loss polymorphism).
 
-* **Horizontal gene transfer**: copy of one locus from one species to another contemporary species via replacement. The transfer affects every individual in the receptor species (i.e., there is no transfer polymorphism).
+* **Horizontal gene transfer**: copy of one locus from one species to another contemporary species via replacement. The transfer initially affects one individual in the receptor species, and gets fixed in the sample (i.e., there is no transfer polymorphism).
 
-* **Gene conversion**: replacement of one homolog by another within a single species. This conversion affects every individual (i.e., there is no gene conversion polymorphism).
+* **Gene conversion**: replacement of one homolog by another within a single species. This conversion initially affects one individual and then gets fixed in the sample (i.e., there is no gene conversion polymorphism).
 
 * **Lineage sorting**: consideration of the coalescent process of the sampled gene copies, allowing their history to be incompatible with the species tree history.
 
 All these processes but speciation are considered independently for each gene family.
 
-Our model builds upon the multispecies coalescent model ([[Rannala and Yang, 2003|Manual#8-references]]) inheriting the same assumptions: each branch of the species tree is composed by a perfect Wright-Fisher population (fixed population size, non-overlapping generations, random mating, neutrality), no recombination within loci and free recombination between loci. Moreover, locus tree events (duplication, transfers and conversions) generate coalescent bounds –since they just originally affect one individual– and therefore generate subtrees modeled by the bounded multispecies coalescent ([[Rasmussen and Kellis, 2012|Manual#8-references]]). We assume that these events (together with losses) either get fixed or extinct in the population. The locus tree is described by a birth-death process modeling duplication and losses –parameterized by a birth and a death rate per generation– coupled with two pure birth  processes that respectively describe the transference of genetic material and gene conversion events –parameterized by their own rate and the state of the birth-death process. Thus, populations with more loci per species branch are more likely to transfer genetic material –thus keeping constant the transfer probability per locus. *SimPhy* incorporates two HGT model variants, one in which the transfer receptor is randomly chosen form the candidates and another that takes into account the evolutionary distance between donors and candidate receptors (reception probability inversely proportional to the distance).
+Our model builds upon the multispecies coalescent model ([[Rannala and Yang, 2003|Manual#8-references]]) inheriting the same assumptions: each branch of the species tree is composed by a perfect Wright-Fisher population (fixed population size, non-overlapping generations, random mating, neutrality), no recombination within loci and free recombination between loci. Moreover, locus tree events (duplication, transfers and conversions) generate coalescent bounds –since they just originally affect one individual– and therefore generate subtrees modeled by the bounded multispecies coalescent ([[Rasmussen and Kellis, 2012|Manual#8-references]]). We assume that these events (together with losses) either get fixed or extinct in the sampled lineages. The locus tree is described by a birth-death process modeling duplication and losses –parameterized by a birth and a death rate per generation– coupled with two pure birth  processes that respectively describe the transference of genetic material and gene conversion events –parameterized by their own rate and the state of the birth-death process. Thus, populations with more loci per species branch are more likely to transfer genetic material –thus keeping constant the transfer probability per locus. *SimPhy* incorporates two HGT model variants, one in which the transfer receptor is randomly chosen form the candidates and another that takes into account the evolutionary distance between donors and candidate receptors (reception probability inversely proportional to the distance).
 
 *Model levels:*
 
