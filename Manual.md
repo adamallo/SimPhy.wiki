@@ -179,7 +179,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
     * -OP b: Activates logging of sampled options.
     * -OC b: Activates the logging of original command line parameters and input configuration files.
     * -OL b: Activates the output of trees with internal nodes labeled by its post-order id starting from 0 ([[see 5.3|Manual#53-output-files]]).
-    * -ON b: Activates the output of the daughters file ([[see 5.3|Manual#53-output-files]]).
+    * -ON b: Activates the output of the daughter file ([[see 5.3|Manual#53-output-files]]).
 
 
 ###### *5.1.2 Sampling notation*
@@ -327,15 +327,15 @@ Branch length units for species and locus trees are always generations. Currentl
 
 ##### 5.3 Output files
 
-*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required ([[see 5.1|Manual#51-configuration]] and [[5.3.2|Manual#532-daughters-output-file-format]]). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required ([[see 5.1|Manual#51-configuration]]) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
+*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required ([[see 5.1|Manual#51-configuration]] and [[5.3.2|Manual#532-daughter-output-file-format]]). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required ([[see 5.1|Manual#51-configuration]]) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
 
 ###### *5.3.1 Output tree format*
 
 Species and locus trees are written in Newick format, with branch lengths in number of generations (default) or time units (see -OT option in [[in 5.1.1|Manual#511-input-parameters]]). Gene trees are also written in Newick format, with branch lengths in expected number of substitutions per site. Internal nodes are not identified with any tag by default, but can be tagged with their post-order id (see -OL option [[in 5.1.1|Manual#511-input-parameters]]).
 
-###### *5.3.2 Daughters output file format*
+###### *5.3.2 Daughter output file format*
 
-The daughters file identifies the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
+The daughter file identifies the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
 
 ###### *5.3.3 Species tree / locus tree mapping format*
 
