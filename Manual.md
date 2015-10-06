@@ -582,6 +582,8 @@ Set up example for Mac OS X:
     export PATH=$PATH:~/bin
     #If you want to make it permanent, add it to your ~/.bash_profile and/or ~/.bashrc, for example
     echo "export PATH=$PATH:~/bin >> ~/.bashrc"</td>
+    ##Just in case your system does not have the Math::GSL Perl module installed run the following line before using the INDELIible_wrapper.pl script
+    sudo cpan install Math::GSL
 
 The INDELible_wrapper.pl uses a configuration file in which the user can specify different models for different loci (i.e., partitions). These simulations can be run in parallel if GNU Parallel ([[Tange, 2011|Manual#8-references]]) is available in your system. In order to increase the flexibility of this script, any numeric parameter can be specified using the same *sampling notation* explained above ([[see 5.1.2|Manual#512-sampling-notation]]), preceded by the dollar symbol and in brackets (e.g.,"$(U:10-20)"). Apart from the univariate distributions previously explained ([[see 5.1.2|Manual#512-sampling-notation]]), some multivariate distributions are also allowed:
 
