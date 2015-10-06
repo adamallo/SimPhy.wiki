@@ -1,6 +1,6 @@
 #### 1. About SimPhy
 
-*SimPhy* is a program for the simulation of gene family evolution under incomplete lineage sorting (ILS), gene duplication and loss (GDL), horizontal gene transfer (HGT) and gene conversion (GC).  *SimPhy* simulates species, locus and gene trees with different levels of rate heterogeneity, and uses INDELible (Fletcher and Yang, 2009) to evolve nucleotide/codon/aminoacid sequences along the gene trees. The input for *SimPhy* are the simulation parameter values, which can be fixed or sampled from user-defined statistical distributions. The output consists of sequence alignments and a relational database that facilitate posterior analyses.
+*SimPhy* is a program for the simulation of gene family evolution under incomplete lineage sorting (ILS), gene duplication and loss (GDL), replacing horizontal gene transfer (HGT) and gene conversion (GC).  *SimPhy* simulates species, locus and gene trees with different levels of rate heterogeneity, and uses INDELible (Fletcher and Yang, 2009) to evolve nucleotide/codon/aminoacid sequences along the gene trees. The input for *SimPhy* are the simulation parameter values, which can be fixed or sampled from user-defined statistical distributions. The output consists of sequence alignments and a relational database that facilitate posterior analyses.
 
 #### 2. Citation
 
@@ -34,7 +34,7 @@ You may need to set the execution permissions `chmod +x simphy_XXXXX` in order t
 
 ##### 4.2b Compilation and installation 
 
-If you are not interested in running *SimPhy* in an unsupported SO, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to [[4.2|Manual#42-precompiled-versions-the-easiest-way]]. For the rest, this section describes how to compile *SimPhy* from the sources. 
+If you are not interested in running *SimPhy* in an unsupported OS, reading or modifying the sources, we recommend you against compiling it by yourself, and refer you back to [[4.2|Manual#42-precompiled-versions-the-easiest-way]]. For the rest, this section describes how to compile *SimPhy* from source. 
 
 *SimPhy* depends on four libraries:
 
@@ -104,7 +104,8 @@ If you do not have admin privileges you may need to install the libraries in alt
 
 #### 5. Usage
 
-*SimPhy* obtains its arguments from the command-line parameters and/or from a configuration file. A simple script [(scripts/INDELible_wrapper.pl)](https://github.com/adamallo/SimPhy/blob/master/scripts/INDELIble_wrapper.pl) is provided in order to simulate sequence alignments with INDELIble along the resulting gene trees. A typical simulation scenario would start simulating a species tree, followed by the simulation of a number of locus trees and the subsequent simulation of a gene tree per locus tree. Nevertheless, this scheme can be deeply modified. For example, it is possible to start from a fixed species tree, or directly from a collection of locus trees. For each replicate most simulation parameters can be sampled from flexible statistical distributions. 
+*SimPhy* obtains its arguments from the command line and/or from a configuration file. A simple script [(scripts/INDELible_wrapper.pl)](https://github.com/adamallo/SimPhy/blob/master/scripts/INDELIble_wrapper.pl) is provided in order to simulate multiple sequence alignments with INDELIble along the resulting gene trees. 
+A typical simulation scenario would start simulating a species tree, followed by the simulation of a number of locus trees and the subsequent simulation of a gene tree per locus tree. Nevertheless, this scheme can be deeply modified. For example, it is possible to start from a fixed species tree provided by the user, or directly from a collection of locus trees. For each replicate most simulation parameters can be sampled from flexible statistical distributions. 
 
 ##### 5.1 Configuration 
 
@@ -162,7 +163,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
 
 * -I c: Input configuration file.
 
-* -V [0,6]: Verbosity **(Note: the bigger the verbosity the slower *SimPhy* becomes. Levels over 3 may only make sense for debugging or study how *SimPhy* works.)**
+* -V [0,6]: Verbosity **(Note: the larger the verbosity the slower *SimPhy* becomes. Levels over 3 may only make sense for debugging or study how *SimPhy* works.)**
     * -V 0: Only warnings and errors.
     * -V 1: Global settings summary, simulation progress per replicate (number of simulated gene trees), warnings and errors.
     * -V 2: Global settings summary, simulation progress per gene tree, warnings and errors.
@@ -205,7 +206,7 @@ Distribution | Code | Parameter 1 | Parameter 2 | Parameter 3
 *Lognormal*|L|Location|Scale|
 *Lognormal * constant*|SL|Location|Scale|Multiplier
 
-In order to increase the flexibility of the parameterization, these parameters can be interdependent (while the dependences do not generate loops), and are specified with their name.
+These parameters can be interdependent (i.e., use other simulation parameters to specify the value or sampling distribution of a given parameter) as far as the dependences do not generate loops, and are specified by their one/two-letter code ([[see 5.1.1|Manual#511-input-parameters]]).
 
 ###### *5.1.3 Dependence between parameters*
 
