@@ -180,7 +180,7 @@ Parameter types are indicated using the following nomenclature: i = integer, r =
     * -OP b: Activates logging of sampled options.
     * -OC b: Activates the logging of original command line parameters and input configuration files.
     * -OL b: Activates the output of trees with internal nodes labeled by its post-order id starting from 0 ([[see 5.3|Manual#53-output-files]]).
-    * -ON b: Activates the output of the daughter file ([[see 5.3|Manual#53-output-files]]).
+    * -ON b: Activates the output of the bounded locus subtrees file ([[see 5.3|Manual#53-output-files]]).
 
 
 ###### *5.1.2 Sampling notation*
@@ -210,7 +210,7 @@ These parameters can be interdependent (i.e., use other simulation parameters to
 
 ###### *5.1.3 Dependence between parameters*
 
-Dependence between parameters has been implemented in order to parameterize simulations in a hierarchical way. Thus, parameters sampled in the highest simulation layers can act as hyper-parameters for lower layers, modulating any characteristic (mean, variance…) of the considered evolutionary process. This simulation strategy makes the downstream analysis of the data easier, since each study replicate (species tree) can have associated the expected intensity (for example) of the considered evolutionary process (e.g., replicates with low expected number of duplications vs replicates with high expected number of duplications). **Locus-tree simulation** (i.e., duplication, loss, transfer and gene conversion rates) and **substitution rate heterogeneity** relay by default in this characteristic. 
+Dependence between parameters has been implemented in order to parameterize simulations in a hierarchical way. Thus, parameters sampled in the upper simulation layers can act as hyper-parameters for lower layers, modulating any characteristic (mean, variance…) of the considered evolutionary process. This simulation strategy makes the downstream analysis of the data easier, since each study replicate (species tree) can have associated the expected intensity (for example) of the considered evolutionary process (e.g., replicates with low expected number of duplications vs replicates with high expected number of duplications). **Locus-tree simulation** (i.e., duplication, loss, transfer and gene conversion rates) and **substitution rate heterogeneity** relay by default in this characteristic. 
 
 In the first case, genome-wide parameters (GB,GD,GT and GG) are sampled for each species tree from user-specified distributions, which model the variability of the evolutionary processes (i.e., duplication, loss, transfer, gene conversion) in our considered biological systems. These genome-wide values are subsequently used to parameterize the distributions to sample one rate per locus tree (LB,LD,LT and LG). This scheme allows some study replicates to have a much higher or lower expected number of events, but still variability among locus trees. The linkage between the hyper-parameters (GB,GD,GT and GG) and parameters (LB,LD,LT and LG) is determined by the user, and therefore the first can modify different characteristics of the process (mean, variance…).
 
@@ -257,7 +257,7 @@ The configuration file has been designed as a proxy for the command-line argumen
 
 ###### *5.1.5 Environmental Variables*
 
-Some technical parameters, only related to the computational implementation, can be set using environmental variables. These options should not be modified unless *SimPhy* returns an error suggesting/indicating to do so. Please, do not play with these variables if you do not really know what you are doing, since you may really slow *SimPhy* down or even make it crash. 
+Some technical parameters, basically related to the computational implementation, can be set using environmental variables. These options should not be modified unless *SimPhy* returns an error suggesting/indicating to do so. Please, do not play with these variables if you do not really know what you are doing, since you may really slow *SimPhy* down or even make it crash. 
 
 *SIMPHY_NUMBUFFER:* Initial size in bytes of the input buffer for parsing floats. It is dynamically allocated and reallocated in order to avoid overflows, and therefore it is not necessary to modify this parameter.
 
@@ -328,15 +328,15 @@ Branch length units for species and locus trees are always generations. Currentl
 
 ##### 5.3 Output files
 
-*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “daughters.out” file specifies the bounded locus subtrees per locus tree and is generated if required ([[see 5.1|Manual#51-configuration]] and [[5.3.2|Manual#532-daughter-output-file-format]]). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required ([[see 5.1|Manual#51-configuration]]) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
+*SimPhy* generates a main folder to store the simulation results, as indicated by the -O argument (X) ([[see 5.1|Manual#51-configuration]]). One subfolder per replicate is then created within this folder (identified by the replicate number), together with the database (X.db), original command line arguments (X.command, if required) a copy of the original input configuration file (X.conf, if used and required) and a file summarizing the sampled options (X.params). Inside the replicate subfolders the species tree is located in the "s_tree.trees" file, while the locus trees are saved in the “l_trees.trees”. The “bounded_locus_subtrees.out” file specifies the bounded locus subtrees per locus tree and is generated if required ([[see 5.1|Manual#51-configuration]] and [[5.3.2|Manual#532-bounded-locus-subtrees-output-file-format]]). One gene tree output file is generated per locus tree (gene_treeY.trees, Y= locus tree id). Moreover, when required ([[see 5.1|Manual#51-configuration]]) mappings are also saved in this folder with different extension identifying the mapped trees (Y.mapsl, species tree / locus tree Y; YlZg.maplg locus tree Y/ gene tree Z).
 
 ###### *5.3.1 Output tree format*
 
 Species and locus trees are written in Newick format, with branch lengths in number of generations (default) or time units (see -OT option in [[in 5.1.1|Manual#511-input-parameters]]). Gene trees are also written in Newick format, with branch lengths in expected number of substitutions per site. Internal nodes are not identified with any tag by default, but can be tagged with their post-order id (see -OL option [[in 5.1.1|Manual#511-input-parameters]]).
 
-###### *5.3.2 Daughter output file format*
+###### *5.3.2 Bounded locus subtrees output file format*
 
-The daughter file identifies the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
+The bounded_locus_subtrees.out file identifies the root nodes of the different subtrees modeled by a bounded multispecies coalescent present in each locus tree. Each line contains the comma-separated list of nodes (identified by their name if they are leaves or their post-order id if they are internal nodes, like the internal labels activated by the -OL option, [[see 5.1.1|Manual#511-input-parameters]]) present in one locus tree.
 
 ###### *5.3.3 Species tree / locus tree mapping format*
 
@@ -698,8 +698,8 @@ Our model builds upon the multispecies coalescent model ([[Rannala and Yang, 200
 
 | Tree    | Nodes                    | Edge Lengths                |Width|         Simulation strategy          |
 |---------|--------------------------|-----------------------------|-----|--------------------------------------|
-| Species | Speciations              | Elapsed time (gens or time) | Ne  |   Yule,Birth-Death or user defined   |
-| Locus   | Speciation,GDL,HGT,GC    | Elapsed time (gens or time) | Ne  | Birth-Death + 2 Pure-Birth processes |
+| Species | Speciations              | Elapsed time (generations or time) | Ne  |   Yule,Birth-Death or user defined   |
+| Locus   | Speciation,GDL,HGT,GC    | Elapsed time (generations or time) | Ne  | Birth-Death + 2 Pure-Birth processes |
 | Gene    | Coalescences             | Exp. nº of subs per site    | N/A | Multispecies + Multilocus coalescent |
 
 *Relaxed clocks*
