@@ -203,7 +203,8 @@ Distribution | Code | Parameter 1 | Parameter 2 | Parameter 3
 *Normal*|N|Mean|Scale|
 *Exponential*|E|Rate|||
 *Gamma*|G|Shape|Scale|
-*Lognormal*|L|Location|Scale|
+*Lognormal*|LN|Location|Scale|
+*LogUniform*|LU|Minimum|Maximum|
 *Lognormal * constant*|SL|Location|Scale|Multiplier
 
 These parameters can be interdependent (i.e., use other simulation parameters to specify the value or sampling distribution of a given parameter) as far as the dependences do not generate loops, and are specified by their one/two-letter code ([[see 5.1.1|Manual#511-input-parameters]]).
