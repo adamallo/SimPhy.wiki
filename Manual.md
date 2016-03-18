@@ -30,7 +30,7 @@ Ideal for users who just want to use the software. You only need to download the
 
 * MacOSX executable 64-bits: simphy_mac64
 
-You may need to set the execution permissions `chmod +x simphy_XXXXX` in order to use them. Linux executables with the subscript "_lsb" compliant with the Linux Standard Base, while those without the subscript have been compiled with the GNU Compiler Collection (GCC). 
+You may need to set the execution permissions `chmod +x simphy_XXXXX` in order to use them. Linux executables with the suffix "_lsb" compliant with the Linux Standard Base, while those without the suffix have been compiled with the GNU Compiler Collection (GCC). 
 
 ##### 4.2b Compilation and installation 
 
