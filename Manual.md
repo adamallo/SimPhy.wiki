@@ -6,7 +6,7 @@
 
 Please, if you use *SimPhy*, cite:
 
-**SimPhy: Phylogenomic Simulation of Gene, Locus and Species Trees**. Diego Mallo, Leonardo de Oliveira Martins, David Posada. bioRxiv doi: http://dx.doi.org/10.1101/021709
+Mallo D, de Oliveira Martins L, Posada D (2015) **SimPhy: Phylogenomic Simulation of Gene, Locus and Species Trees.** Syst. Biol. doi: http://dx.doi.org/10.1093/sysbio/syv082
 
 #### 3. Getting help
 
@@ -24,13 +24,13 @@ Most common issues, doubts and questions should be solved reading this manual. I
 
 Ideal for users who just want to use the software. You only need to download the appropriate binary file for your system, and put it in the folder you would like to run it from.
 
-* Linux executable 32-bits: simphy_lnx32
+* Linux executables 32-bits: simphy_lnx32 and simphy_lnx32_lsb
 
-* Linux executable 64-bits: simphy_lnx64
+* Linux executables 64-bits: simphy_lnx64 and simphy_lnx64_lsb
 
 * MacOSX executable 64-bits: simphy_mac64
 
-You may need to set the execution permissions `chmod +x simphy_XXXXX` in order to use them. Linux executables are compatible with most distributions of the Linux Standard Base. 
+You may need to set the execution permissions `chmod +x simphy_XXXXX` in order to use them. Linux executables with the subscript "_lsb" compliant with the Linux Standard Base, while those without the subscript have been compiled with the GNU Compiler Collection (GCC). 
 
 ##### 4.2b Compilation and installation 
 
