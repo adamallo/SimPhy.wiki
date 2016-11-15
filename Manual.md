@@ -14,7 +14,7 @@ Most common issues, doubts and questions should be solved reading this manual. I
 
 #### 4. Obtaining SimPhy
 
-*SimPhy* has been designed to work and tested in Linux and Mac OSX. If you are interested in using it in a Windows SO, let us know and we will try to port it.
+*SimPhy* has been designed to work and tested in Linux, Mac OSX and the [Windows Subsystem for Linux WSL] (https://msdn.microsoft.com/en-us/commandline/wsl/about). Although SimPhy could potentially be ported to Windows, right now it can be used in Windows 10 Pro thanks to the Windows Subsystem for Linux.
 
 ##### 4.1 Download
 
@@ -26,7 +26,7 @@ Ideal for users who just want to use the software. You only need to download the
 
 * Linux executables 32-bits: simphy_lnx32 and simphy_lnx32_lsb
 
-* Linux executables 64-bits: simphy_lnx64 and simphy_lnx64_lsb
+* Linux executables 64-bits (and Windows 10 Pro using WSL): simphy_lnx64 and simphy_lnx64_lsb
 
 * MacOSX executable 64-bits: simphy_mac64
 
