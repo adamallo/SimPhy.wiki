@@ -285,9 +285,9 @@ If needed, starting trees (either species or locus trees) can be directly specif
 Code | Extended Newick species/locus tree branch specific parameters
 :-----:|----------------------------------- 
 : | Branch length (number of generations)
-* | Substitution rate multiplier
+\* | Substitution rate multiplier
 ~ | Generation time multiplier
-# | Effective population size
+\# | Effective population size
 / | Number of individuals (**restricted to external branches**)
 % | Node kind (0=Speciation, 1=Duplication, 2=Loss, 3=Transfer donor, 4=Transfer acceptor, 5=Gene conversion donor, 6=Gene conversion receptor) (**restricted to locus trees**)
 _ | Locus unique id (**restricted to locus trees**)
