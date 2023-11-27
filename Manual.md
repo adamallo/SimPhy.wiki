@@ -633,89 +633,89 @@ With this short tutorial we want to show first-time users some SimPhy’s basic 
 
 1) We will start executing the program help information. Thus, apart from getting a detailed explanation of the different simulation parameters, this will confirm that the installation has been successful.
 
-    simphy -h
-       _____ _           ____  __             ___  ____
-      / ___/(_)___ ___  / __ \/ /_  __  __   <  / / __ \
-      \__ \/ / __ `__ \/ /_/ / __ \/ / / /   / / / / / /
-     ___/ / / / / / / / ____/ / / / /_/ /   / /_/ /_/ /
-    /____/_/_/ /_/ /_/_/   /_/ /_/\__, /   /_/(_)____/
-                                 /____/
-    
-    ---------------------------------------------------
-    
-    
-    Getting settings from command line...
-    Usage: ./SimPhy -[Parameter code] value(i|r|c|b|*) ...
-    
-    Value kinds
-    	i=integer
-    	r=real
-    	c=character string
-    	b=boolean(1 or 0)
-    	*=sampling notation
-    
-    PARAMETERS
-    [...]
+`simphy -h`
+>        _____ _           ____  __             ___  ____
+>       / ___/(_)___ ___  / __ \/ /_  __  __   <  / / __ \
+>       \__ \/ / __ `__ \/ /_/ / __ \/ / / /   / / / / / /
+>      ___/ / / / / / / / ____/ / / / /_/ /   / /_/ /_/ /
+>     /____/_/_/ /_/ /_/_/   /_/ /_/\__, /   /_/(_)____/
+>                                  /____/
+>     
+>     ---------------------------------------------------
+>     
+>     
+>     Getting settings from command line...
+>     Usage: ./SimPhy -[Parameter code] value(i|r|c|b|*) ...
+>     
+>     Value kinds
+>     	i=integer
+>     	r=real
+>     	c=character string
+>     	b=boolean(1 or 0)
+>     	*=sampling notation
+>     
+>     PARAMETERS
+>     [...]
 
 2) Next, we will simulate an scenario composed by 1 species tree, 1 locus tree and 1 gene tree, only considering ILS. To do so we will rely on the default settings, just providing the 3 parameters that are required in this case, a species birth rate, a number of species and an effective population size (0.000001 speciations per year, 10 species, 10000 individuals). As you can see in the command line below, we specify these parameters as fixed (f:).
 
-    simphy -sl f:10 -sb f:0.00001 -sp f:10000
+`simphy -sl f:10 -sb f:0.00001 -sp f:10000`
     
-       _____ _           ____  __             ___  ____
-      / ___/(_)___ ___  / __ \/ /_  __  __   <  / / __ \
-      \__ \/ / __ `__ \/ /_/ / __ \/ / / /   / / / / / /
-     ___/ / / / / / / / ____/ / / / /_/ /   / /_/ /_/ /
-    /____/_/_/ /_/ /_/_/   /_/ /_/\__, /   /_/(_)____/
-                                 /____/
-    
-    ---------------------------------------------------
-    
-    Getting settings from command line...Done
-    
-    Global settings:
-    --------------------
-    
-    Trees:
-    	-Species trees: 1 Birth-death simulations
-    		-Speciation rate: Fixed 1.000000e-05,
-    		-Extinction rate: Fixed 0.000000e+00,
-    		-Outgroup addition: No addition
-    		-Stopping rules:
-    			-Number of leaves: Fixed 10,
-    			-Generations: Not used
-    	-Locus trees: Fixed 1, directly obtained from each species tree (no birth-death process)
-    
-    	-Gene trees: 1 multilocus coalescent simulations
-    
-    Parameters:
-    	-Haploid efective population size: Fixed 10000,
-    	-Generation time: Fixed 1.000000e+00,
-    	-Global substitution rate: Fixed 1.000000e+00,
-    	-Substitution rate heterogeneities
-    		-Lineage (species) specific rate heterogeneity gamma shape: No heterogeneity
-    		-Gene family (locus tree) specific rate heterogeneity gamma shape: No heterogeneity
-    		-Gene tree branch specific rate heterogeneity gamma shape: Genome-wide parameter (hyperhyperparameter) No heterogeneity, locus-tree related parameter No heterogeneity, Gamma parameter(gene-tree related) No heterogeneity
-    	-Individuals per species: Fixed 1,
-    
-    Misc parameters:
-    	-Rooting method epsilon: 0.000001
-    	-Seed: 4077170793112
-    
-    I/O options:
-    	-Output files prefix: SimPhy_outfiles
-    	-Verbosity: 1
-    	-Stats file: OFF
-    	-Mapping: OFF
-    	-Database: OFF
-    	-Parameterization: OFF
-    	-Command-line arguments: ON
-    	-Bounded locus subtrees: OFF
-    	-Output trees with internal node labels: OFF
-    
-    
-    Simulation:
-    -----------
-    Replicate 1 of 1: Simulating 1 gene trees from 1 locus trees... Done
+>        _____ _           ____  __             ___  ____
+>       / ___/(_)___ ___  / __ \/ /_  __  __   <  / / __ \
+>       \__ \/ / __ `__ \/ /_/ / __ \/ / / /   / / / / / /
+>      ___/ / / / / / / / ____/ / / / /_/ /   / /_/ /_/ /
+>     /____/_/_/ /_/ /_/_/   /_/ /_/\__, /   /_/(_)____/
+>                                  /____/
+>     
+>     ---------------------------------------------------
+>     
+>     Getting settings from command line...Done
+>     
+>     Global settings:
+>     --------------------
+>     
+>     Trees:
+>     	-Species trees: 1 Birth-death simulations
+>     		-Speciation rate: Fixed 1.000000e-05,
+>     		-Extinction rate: Fixed 0.000000e+00,
+>     		-Outgroup addition: No addition
+>     		-Stopping rules:
+>     			-Number of leaves: Fixed 10,
+>     			-Generations: Not used
+>     	-Locus trees: Fixed 1, directly obtained from each species tree (no birth-death process)
+>     
+>     	-Gene trees: 1 multilocus coalescent simulations
+>     
+>     Parameters:
+>     	-Haploid efective population size: Fixed 10000,
+>     	-Generation time: Fixed 1.000000e+00,
+>     	-Global substitution rate: Fixed 1.000000e+00,
+>     	-Substitution rate heterogeneities
+>     		-Lineage (species) specific rate heterogeneity gamma shape: No heterogeneity
+>     		-Gene family (locus tree) specific rate heterogeneity gamma shape: No heterogeneity
+>     		-Gene tree branch specific rate heterogeneity gamma shape: Genome-wide parameter (hyperhyperparameter) No heterogeneity, locus-tree related parameter No heterogeneity, Gamma parameter(gene-tree related) No heterogeneity
+>     	-Individuals per species: Fixed 1,
+>     
+>     Misc parameters:
+>     	-Rooting method epsilon: 0.000001
+>     	-Seed: 4077170793112
+>     
+>     I/O options:
+>     	-Output files prefix: SimPhy_outfiles
+>     	-Verbosity: 1
+>     	-Stats file: OFF
+>     	-Mapping: OFF
+>     	-Database: OFF
+>     	-Parameterization: OFF
+>     	-Command-line arguments: ON
+>     	-Bounded locus subtrees: OFF
+>     	-Output trees with internal node labels: OFF
+>     
+>     
+>     Simulation:
+>     -----------
+>     Replicate 1 of 1: Simulating 1 gene trees from 1 locus trees... Done
     
 
 Before starting the simulation, SimPhy shows information on the parameterization of the simulation that it is going to carry out, and then it starts the process. Once the simulation has finished, you can find the simulated trees in the folder SimPhy_outfiles/1.
@@ -732,44 +732,43 @@ Getting closer to a real simulation study, we will now imagine that we want to t
 
 Species tree:
 
-    (((A:10000,B:10000):30000,C:40000):1000,D:41000);
+`(((A:10000,B:10000):30000,C:40000):1000,D:41000);`
 
 The species tree is specified in years. We will also specify that the generation time for these species is 0.5 years.
 
 Here we have the configuration file:
-
-    -rs 100 //Number of replicates
-    -rl f:100 //100 locus per replicate
-    -s (((A:10000,B:10000):30000,C:40000):1000,D:41000); //Fixed species tree
-    -sg f:0.5 //Generation time
-    -sp f:10000 //Population size
-    -gt e:10000 //Genome-wide horizontal gene transfer (sampled once for each species tree, and applied for all locus trees)
-    -hg f:100 //Heterogeneity sampled for every gene tree branch using the same Gamma distribution with shape = rate =100
-    -cs 22 //Seed for the random number generator, in order to make the experiment repetible.
-    -om 1 //Tree mapping output
-    -od 1 //Database
-    -op 1 //Output with the general sampled options (describes the simulation run)
-    -oc 1 //Activates the backup of the original command line and configuration file (we recommend to always activate this option)
+>     -rs 100 //Number of replicates
+>     -rl f:100 //100 locus per replicate
+>     -s (((A:10000,B:10000):30000,C:40000):1000,D:41000); //Fixed species tree
+>     -sg f:0.5 //Generation time
+>     -sp f:10000 //Population size
+>     -gt e:10000 //Genome-wide horizontal gene transfer (sampled once for each species tree, and applied for all locus trees)
+>     -hg f:100 //Heterogeneity sampled for every gene tree branch using the same Gamma distribution with shape = rate =100
+>     -cs 22 //Seed for the random number generator, in order to make the experiment repetible.
+>     -om 1 //Tree mapping output
+>     -od 1 //Database
+>     -op 1 //Output with the general sampled options (describes the simulation run)
+>     -oc 1 //Activates the backup of the original command line and configuration file (we recommend to always activate this option)
 
 3) Since we have not specified an output name in the input file, we will do it when we call the program (in a system with the SimPhy executable called simphy in the PATH variable and the configuration file in the current directory named input_file_from_above.conf):
 
-    simphy -i input_file_from_above.conf -o tutorialHGT
+`simphy -i input_file_from_above.conf -o tutorialHGT`
 
 4) After finishing the tree simulation, we will use this configuration file to run INDELible using the script INDELible_wrapper.pl, distributed with SimPhy:
 
-    [TYPE] NUCLEOTIDE 1     // DNA using algorithm 1
-    [SETTINGS]
-        [fastaextension] fasta  // Fasta files with .fasta extension
-    [SIMPHY-UNLINKED-MODEL] simple_unlinked // Unlinked model (it will generate independent models for each tree using it, sampling parameter values for each of them)
-        [submodel] GTR $(rd:6,16,2,8,20,4) // GTR with rates from a Dirichlet (6,16,2,8,20,4) scaled with the last rate (5 parameters to INDELible)
-            [statefreq] $(d:1,1,1,1) // Equilibrium frequencies sampled from a Dirichlet (1,1,1,1)
-            [rates] 0 $(e:2) 0 // Site-specific rate heterogeneities: 0 p-inv, alpha from an E(2) and using a continuous gamma distribution.)
-    [SIMPHY-PARTITIONS] simple [1 simple_unlinked $(f:100)] // All gene families will evolve under their own model originated by sampling the model simple_unlinked. Their sequence lengths are fixed to 100 nucleotides.
-    [SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).
+>     [TYPE] NUCLEOTIDE 1     // DNA using algorithm 1
+>     [SETTINGS]
+>         [fastaextension] fasta  // Fasta files with .fasta extension
+>     [SIMPHY-UNLINKED-MODEL] simple_unlinked // Unlinked model (it will generate independent models for each tree using it, sampling parameter values for each of them)
+>         [submodel] GTR $(rd:6,16,2,8,20,4) // GTR with rates from a Dirichlet (6,16,2,8,20,4) scaled with the last rate (5 parameters to INDELible)
+>             [statefreq] $(d:1,1,1,1) // Equilibrium frequencies sampled from a Dirichlet (1,1,1,1)
+>             [rates] 0 $(e:2) 0 // Site-specific rate heterogeneities: 0 p-inv, alpha from an E(2) and using a continuous gamma distribution.)
+>     [SIMPHY-PARTITIONS] simple [1 simple_unlinked $(f:100)] // All gene families will evolve under their own model originated by sampling the model simple_unlinked. Their sequence lengths are fixed to 100 nucleotides.
+>     [SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).
 
 Command (in a system with INDELible_wrapper.pl in the PATH variable and the configuration file called indelible_tuto.conf):
 
-    INDELIble_wrapper.pl tutorialHGT/ indelible_tuto.conf 22 1
+`INDELIble_wrapper.pl tutorialHGT/ indelible_tuto.conf 22 1`
 
 Note that the last parameter is the number of cores you want to use in the simulation of sequences and using more than one requires the program GNU Parallel (http://www.gnu.org/software/parallel/). Even with one core, the simulation should finish in less than a couple of minutes.
 
@@ -791,21 +790,21 @@ Execution code:
 
 Configuration file:
 
-    [TYPE] NUCLEOTIDE 1     // DNA using algorithm 1
-    [SETTINGS]
-        [fastaextension] fasta  // Fasta files with .fasta extension
-    [MODEL] complex_common //Shared by all the trees that use it (parameter values sampled only once per study replicate)
-        [submodel] GTR $(rd:6,16,2,8,20,4) // GTR with rates from a Dirichlet (6,16,2,8,20,4) scaled with the last rate (5 parameters to INDELible)
-        [statefreq] $(d:1,1,1,1) // Equilibrium frequencies sampled from a Dirichlet (1,1,1,1)
-        [rates] 0 $(e:2) 0 // Site-specific rate heterogeneities: 0 p-inv, alpha from an E(2) and using a continuous gamma distribution.
-        [indelmodel] POW $(u:1.5,2) 10 // Zipfian distribution with a parameter from 1.5 to 2 and a fixed maximum indel size of 10 nucleotides.
-        [indelrate] $(u:0.001,0.002) // Insertion rate= deletion rate, ranging from 0.001 to 0.002 times the substitution rate.
-    [SIMPHY-UNLINKED-MODEL] simple_unlinked // Unlinked model (it will generate independent models for each tree using it, sampling parameter values for each of them)
-        [submodel] HKY $(e:1) // HKY with kappa sampled for every tree from an E(1)
-        [statefreq] $(d:1,1,1,1)  // frequencies for T C A G sampled from a Dirichlet (1,1,1,1)
-    [SIMPHY-PARTITIONS] simple [0.50 simple_unlinked $(n:1000,100)] // The first half of the gene families will evolve under their own model originated by sampling the model simple_unlinked. Their sequence lengths are sampled from a Normal with mean=1000 and sd=100.
-    [SIMPHY-PARTITIONS] complex [0.50 complex_common 500] // The second half of the gene families will evolve under the model "complex_common". Their sequence lengths will be 500 bp in all cases.
-    [SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).
+>     [TYPE] NUCLEOTIDE 1     // DNA using algorithm 1
+>     [SETTINGS]
+>         [fastaextension] fasta  // Fasta files with .fasta extension
+>     [MODEL] complex_common //Shared by all the trees that use it (parameter values sampled only once per study replicate)
+>         [submodel] GTR $(rd:6,16,2,8,20,4) // GTR with rates from a Dirichlet (6,16,2,8,20,4) scaled with the last rate (5 parameters to INDELible)
+>         [statefreq] $(d:1,1,1,1) // Equilibrium frequencies sampled from a Dirichlet (1,1,1,1)
+>         [rates] 0 $(e:2) 0 // Site-specific rate heterogeneities: 0 p-inv, alpha from an E(2) and using a continuous gamma distribution.
+>         [indelmodel] POW $(u:1.5,2) 10 // Zipfian distribution with a parameter from 1.5 to 2 and a fixed maximum indel size of 10 nucleotides.
+>         [indelrate] $(u:0.001,0.002) // Insertion rate= deletion rate, ranging from 0.001 to 0.002 times the substitution rate.
+>     [SIMPHY-UNLINKED-MODEL] simple_unlinked // Unlinked model (it will generate independent models for each tree using it, sampling parameter values for each of them)
+>         [submodel] HKY $(e:1) // HKY with kappa sampled for every tree from an E(1)
+>         [statefreq] $(d:1,1,1,1)  // frequencies for T C A G sampled from a Dirichlet (1,1,1,1)
+>     [SIMPHY-PARTITIONS] simple [0.50 simple_unlinked $(n:1000,100)] // The first half of the gene families will evolve under their own model originated by sampling the model simple_unlinked. Their sequence lengths are sampled from a Normal with mean=1000 and sd=100.
+>     [SIMPHY-PARTITIONS] complex [0.50 complex_common 500] // The second half of the gene families will evolve under the model "complex_common". Their sequence lengths will be 500 bp in all cases.
+>     [SIMPHY-EVOLVE] 1 dataset // One sequence alignment for each gene tree, saved in files with "dataset" as common prefix (it will generate dataset_1, dataset_2, etc.).
 
 **Complex parameterization example**: 100 replicates (i.e., 100 species trees) will be simulated. Genome-wide parameters will be sampled for each one: substitution rate (from an Exponential with rate=1E7), generation time (one generation per time unit), effective population size (from a Lognormal with meanlog=-14 and sdlog=1), duplication parameter (uniform -25 to -15), horizontal gene transfer parameter (linked to the duplication parameter), species specific heterogeneity parameter (Lognormal, meanlog=1.5, sdlog=1) and locus specific rate heterogeneity (Lognormal, meanlog=1.2, sdlog=1). 
 
